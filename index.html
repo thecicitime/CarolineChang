@@ -4,11 +4,62 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Caroline Chang — Senior Multidisciplinary Designer</title>
-    <!-- Google Fonts: EB Garamond, Italianno, Inter (원본 폰트 복구) -->
+    <!-- Google Fonts: 원본 정확 주소 복구 -->
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
+        /* 원본 @font-face 직접 연결 (100% 로딩 보장) */
+        @font-face {
+          font-family: 'EB Garamond';
+          font-style: italic;
+          font-weight: 400;
+          font-display: swap;
+          src: url(https://gstatic.com) format('truetype');
+        }
+        @font-face {
+          font-family: 'EB Garamond';
+          font-style: normal;
+          font-weight: 400;
+          font-display: swap;
+          src: url(https://gstatic.com) format('truetype');
+        }
+        @font-face {
+          font-family: 'EB Garamond';
+          font-style: normal;
+          font-weight: 500;
+          font-display: swap;
+          src: url(https://gstatic.com) format('truetype');
+        }
+        @font-face {
+          font-family: 'Inter';
+          font-style: normal;
+          font-weight: 300;
+          font-display: swap;
+          src: url(https://gstatic.com) format('truetype');
+        }
+        @font-face {
+          font-family: 'Inter';
+          font-style: normal;
+          font-weight: 400;
+          font-display: swap;
+          src: url(https://gstatic.com) format('truetype');
+        }
+        @font-face {
+          font-family: 'Inter';
+          font-style: normal;
+          font-weight: 500;
+          font-display: swap;
+          src: url(https://gstatic.com) format('truetype');
+        }
+        @font-face {
+          font-family: 'Italianno';
+          font-style: normal;
+          font-weight: 400;
+          font-display: swap;
+          src: url(https://gstatic.com) format('truetype');
+        }
+
         :root {
             --bg-color: #F5F5F7;
             --text-color: #111111;
@@ -47,10 +98,11 @@
             border-bottom: 1px solid var(--border-color);
         }
 
-        /* 좌측 필기체 로고 (Italianno 서체 + 써지는 애니메이션) */
+        /* 좌측 필기체 로고 (원본 Italianno 폰트 + 써지는 애니메이션) */
         .logo-signature {
             font-family: 'Italianno', cursive;
             font-size: 2.3rem;
+            font-weight: 400;
             color: var(--accent-color);
             text-decoration: none;
             line-height: 1;
@@ -218,7 +270,6 @@
             overflow: hidden;
         }
 
-        /* 4등분 개별 박스 */
         .quad-box {
             position: relative;
             width: 100%;
@@ -245,7 +296,6 @@
             transform: scale(1.03);
         }
 
-        /* 이미지가 아직 없을 때 표시되는 깔끔한 플레이스홀더 */
         .quad-placeholder {
             width: 100%;
             height: 100%;
@@ -261,10 +311,8 @@
             padding: 12px;
         }
 
-        /* 4번째 동영상 박스 스타일 */
-        .video-box {
-            cursor: pointer;
-        }
+        /* 4번째 동영상 박스 */
+        .video-box { cursor: pointer; }
 
         .video-play-btn {
             position: absolute;
@@ -362,7 +410,6 @@
             margin-bottom: 28px;
         }
 
-        /* Role / Scope 요약 */
         .case-meta-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -728,7 +775,6 @@
     </div>
 
     <script>
-        // 1. 모바일 메뉴
         const hamburgerBtn = document.getElementById('hamburgerBtn');
         const mobileMenu = document.getElementById('mobileMenu');
 
@@ -737,7 +783,6 @@
             mobileMenu.classList.toggle('open');
         });
 
-        // 2. 4번째 칸 동영상 재생/초기화 기능
         const videoBoxes = document.querySelectorAll('.video-box');
 
         videoBoxes.forEach(box => {
@@ -764,7 +809,6 @@
             });
         }
 
-        // 3. 슬라이더 및 필터 로직
         const allSlides = Array.from(document.querySelectorAll('.split-slide'));
         const buttonsContainer = document.getElementById('navButtonsContainer');
         const prevBtn = document.getElementById('prevBtn');
@@ -847,7 +891,6 @@
             updateSlide(currentIndex);
         }, { passive: true });
 
-        // 초기 실행
         renderNavButtons();
         updateSlide(0);
     </script>
