@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Caroline Chang — Senior Multidisciplinary Designer</title>
+    <!-- Google Fonts: EB Garamond, Italianno, Inter (원본 폰트 복구) -->
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
@@ -46,14 +47,14 @@
             border-bottom: 1px solid var(--border-color);
         }
 
-        /* 좌측 필기체 로고 (써지는 애니메이션) */
+        /* 좌측 필기체 로고 (Italianno 서체 + 써지는 애니메이션) */
         .logo-signature {
             font-family: 'Italianno', cursive;
             font-size: 2.3rem;
             color: var(--accent-color);
             text-decoration: none;
             line-height: 1;
-            padding: 4px 8px 0 0;
+            padding: 4px 10px 0 0;
             white-space: nowrap;
             display: inline-block;
             clip-path: inset(0 100% 0 0);
@@ -504,26 +505,20 @@
 
     <div class="split-slider" id="slider">
         
-        <!-- =========================================================
-             슬라이드 1: Strght Skateboards (웹 + 보드 + 티셔츠 + 동영상)
-             ========================================================= -->
+        <!-- 슬라이드 1: Strght Skateboards -->
         <div class="split-slide active" data-category="brand" data-thumb="./WebStrght.webp" data-title="Strght Skateboards">
             <div class="slide-left">
-                <!-- 1번 칸: 웹사이트 -->
                 <div class="quad-box">
                     <img src="./strght.jpg" alt="Strght Website">
                 </div>
-                <!-- 2번 칸: 스케이트보드 디자인 (이미지 파일명만 나중에 넣으세요) -->
                 <div class="quad-box">
                     <img src="./strght-deck.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="Skateboard Deck Art">
                     <div class="quad-placeholder" style="display:none;">02 / Skateboard Deck Art</div>
                 </div>
-                <!-- 3번 칸: 티셔츠 디자인 (이미지 파일명만 나중에 넣으세요) -->
                 <div class="quad-box">
                     <img src="./strght-tee.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="Apparel Graphic Design">
                     <div class="quad-placeholder" style="display:none;">03 / T-Shirt Graphics</div>
                 </div>
-                <!-- 4번 칸: 동영상 썸네일 + 클릭 시 영상 재생 -->
                 <div class="quad-box video-box" data-video="./strght-film.mp4">
                     <img src="./strght-video-thumb.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="Campaign Film">
                     <div class="quad-placeholder" style="display:none;">04 / Campaign Film</div>
@@ -552,9 +547,7 @@
             </div>
         </div>
 
-        <!-- =========================================================
-             슬라이드 2: Frutiza Juice Bar
-             ========================================================= -->
+        <!-- 슬라이드 2: Frutiza Juice Bar -->
         <div class="split-slide" data-category="digital" data-thumb="./WebJuice.webp" data-title="Frutiza Juice Bar">
             <div class="slide-left">
                 <div class="quad-box">
@@ -596,9 +589,7 @@
             </div>
         </div>
 
-        <!-- =========================================================
-             슬라이드 3: Eriberto's Mexican Food
-             ========================================================= -->
+        <!-- 슬라이드 3: Eriberto's Mexican Food -->
         <div class="split-slide" data-category="digital" data-thumb="./WebRestaurant.webp" data-title="Eriberto's Mexican Food">
             <div class="slide-left">
                 <div class="quad-box">
@@ -640,9 +631,7 @@
             </div>
         </div>
 
-        <!-- =========================================================
-             슬라이드 4: Botanical Living Editorial (Garden)
-             ========================================================= -->
+        <!-- 슬라이드 4: Botanical Living Editorial (Garden) -->
         <div class="split-slide" data-category="brand" data-thumb="./WebGarden.webp" data-title="Garden">
             <div class="slide-left">
                 <div class="quad-box">
@@ -684,9 +673,7 @@
             </div>
         </div>
 
-        <!-- =========================================================
-             슬라이드 5: KMI Columbaria
-             ========================================================= -->
+        <!-- 슬라이드 5: KMI Columbaria -->
         <div class="split-slide" data-category="digital" data-thumb="./WebKMI.webp" data-title="KMI Columbaria">
             <div class="slide-left">
                 <div class="quad-box">
@@ -808,7 +795,7 @@
         }
 
         function updateSlide(index) {
-            resetAllVideos(); // 슬라이드 전환 시 기존 영상 정지
+            resetAllVideos();
             allSlides.forEach(slide => slide.classList.remove('active'));
             const activeSlide = filteredSlides[index];
             if (activeSlide) {
