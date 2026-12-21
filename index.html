@@ -4,16 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Caroline Chang — Senior Multidisciplinary Designer</title>
-    <script>
-        (function() {
-            var p = "https://" + "googleapis.com" + "/css2?family=";
-            var q = "EB+Garamond:ital,wght@0,400;0,500;1,400&family=Italianno&family=Inter:wght@300;400;500;700&display=swap";
-            var l = document.createElement('link');
-            l.rel = 'stylesheet';
-            l.href = p + q;
-            document.head.appendChild(l);
-        })();
-    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Italianno&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-color: #F5F5F7;
@@ -53,15 +46,14 @@
             border-bottom: 1px solid var(--border-color);
         }
 
-        /* 좌측 필기체 로고 */
+        /* 좌측 필기체 로고 (써지는 애니메이션) */
         .logo-signature {
             font-family: 'Italianno', cursive;
             font-size: 2.3rem;
-            font-weight: 400;
             color: var(--accent-color);
             text-decoration: none;
             line-height: 1;
-            padding: 4px 10px 0 0;
+            padding: 4px 8px 0 0;
             white-space: nowrap;
             display: inline-block;
             clip-path: inset(0 100% 0 0);
@@ -73,50 +65,32 @@
             100% { clip-path: inset(0 0 0 0); }
         }
 
-        /* 데스크톱 정중앙 3개 메뉴 + Work 서브메뉴 */
+        /* 데스크톱 정중앙 3개 메뉴 */
         .desktop-menu {
             position: absolute;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
-            align-items: center;
-            gap: 44px;
+            gap: 40px;
             font-family: 'Inter', sans-serif;
             font-size: 0.82rem;
             font-weight: 400;
             letter-spacing: 0.06em;
-            height: 100%;
         }
 
-        .menu-item-group {
-            position: relative;
-            height: 100%;
-            display: flex;
-            align-items: center;
-        }
-
-        .desktop-menu > a,
-        .menu-trigger {
+        .desktop-menu a {
             color: var(--muted-color);
             text-decoration: none;
             position: relative;
-            padding: 6px 0;
+            padding: 4px 0;
             transition: color 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            cursor: pointer;
         }
 
-        .desktop-menu > a:hover,
-        .desktop-menu > a.active,
-        .menu-item-group:hover .menu-trigger,
-        .menu-trigger.active {
+        .desktop-menu a:hover, .desktop-menu a.active {
             color: var(--text-color);
         }
 
-        .desktop-menu > a.active::after,
-        .menu-trigger.active::after {
+        .desktop-menu a.active::after {
             content: '';
             position: absolute;
             bottom: 0;
@@ -126,79 +100,30 @@
             background-color: var(--accent-color);
         }
 
-        /* Work 아래로 내려오는 드롭다운 서브메뉴 */
-        .work-submenu {
-            position: absolute;
-            top: calc(var(--header-height) - 1px);
-            left: 50%;
-            transform: translateX(-50%) translateY(-6px);
-            min-width: 160px;
-            background-color: rgba(245, 245, 247, 0.96);
-            backdrop-filter: blur(16px);
-            border: 1px solid var(--border-color);
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.06);
-            padding: 10px 0;
+        /* 우측 상단 미니 필터 탭 (데스크톱) */
+        .category-filter {
             display: flex;
-            flex-direction: column;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
-            z-index: 1200;
-        }
-
-        .menu-item-group:hover .work-submenu {
-            opacity: 1;
-            visibility: visible;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        .submenu-btn {
-            background: none;
-            border: none;
-            width: 100%;
-            text-align: left;
-            padding: 9px 22px;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.78rem;
-            font-weight: 400;
-            letter-spacing: 0.05em;
-            color: var(--muted-color);
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: background-color 0.2s ease, color 0.2s ease;
-        }
-
-        .submenu-btn:hover {
-            background-color: rgba(139, 155, 142, 0.1);
-            color: var(--text-color);
-        }
-
-        .submenu-btn.active {
-            color: var(--text-color);
-            font-weight: 500;
-        }
-
-        .submenu-btn.active::after {
-            content: '•';
-            color: var(--accent-color);
-            font-size: 1rem;
-            line-height: 1;
-        }
-
-        /* 우측 현재 선택된 필터 상태 표시 (선택 사항 - 은은한 배지) */
-        .active-filter-indicator {
+            gap: 16px;
             font-family: 'Inter', sans-serif;
             font-size: 0.72rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--muted-color);
+            letter-spacing: 0.04em;
         }
 
-        .active-filter-indicator span {
-            color: var(--accent-color);
+        .filter-pill {
+            background: none;
+            border: none;
+            color: var(--muted-color);
+            cursor: pointer;
+            padding: 4px 0;
+            transition: color 0.2s ease;
+        }
+
+        .filter-pill:hover, .filter-pill.active {
+            color: var(--text-color);
             font-weight: 500;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-color: var(--accent-color);
         }
 
         /* 모바일 햄버거 버튼 */
@@ -234,44 +159,35 @@
             z-index: 1050;
         }
 
-        .mobile-menu-overlay.open { opacity: 1; visibility: visible; }
+        .mobile-menu-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
 
         .mobile-nav-links {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 20px;
+            gap: 28px;
             font-family: 'EB Garamond', serif;
             font-size: 2.2rem;
         }
 
-        .mobile-nav-links a { color: var(--text-color); text-decoration: none; }
-        .mobile-nav-links a.active { color: var(--accent-color); }
-
-        .mobile-sub-filters {
-            display: flex;
-            gap: 14px;
-            margin-bottom: 12px;
-        }
-
-        .mobile-sub-btn {
-            background: none;
-            border: 1px solid rgba(0, 0, 0, 0.12);
-            padding: 5px 12px;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.75rem;
-            color: var(--muted-color);
-            cursor: pointer;
-        }
-
-        .mobile-sub-btn.active {
-            border-color: var(--accent-color);
+        .mobile-nav-links a {
             color: var(--text-color);
-            background-color: rgba(139, 155, 142, 0.12);
+            text-decoration: none;
         }
 
-        .hamburger-btn.open span:nth-child(1) { transform: translateY(8.25px) rotate(45deg); }
-        .hamburger-btn.open span:nth-child(2) { transform: translateY(-8.25px) rotate(-45deg); }
+        .mobile-nav-links a.active {
+            color: var(--accent-color);
+        }
+
+        .hamburger-btn.open span:nth-child(1) {
+            transform: translateY(8.25px) rotate(45deg);
+        }
+        .hamburger-btn.open span:nth-child(2) {
+            transform: translateY(-8.25px) rotate(-45deg);
+        }
 
         /* 2. 50:50 스플릿 슬라이더 */
         .split-slider {
@@ -306,14 +222,13 @@
             position: relative;
             overflow-y: auto;
             overflow-x: hidden;
-            background-color: var(--bg-color);
+            background-color: #EAEAEF;
             scrollbar-width: none;
         }
 
         .slide-left::-webkit-scrollbar { display: none; }
 
-        .slide-left img,
-        .slide-left video {
+        .slide-left img {
             width: 100%;
             height: auto;
             display: block;
@@ -371,6 +286,7 @@
             margin-bottom: 28px;
         }
 
+        /* 미국 시니어 채용용 Role / Scope 요약 바 */
         .case-meta-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -458,10 +374,14 @@
 
         .arrow-btn:hover { opacity: 1; transform: scale(1.15); }
 
+        @media (max-width: 1050px) {
+            .category-filter { display: none; }
+        }
+
         @media (max-width: 900px) {
             :root { --header-height: 65px; }
             .top-header { padding: 0 24px; }
-            .desktop-menu, .active-filter-indicator { display: none; }
+            .desktop-menu { display: none; }
             .hamburger-btn { display: flex; }
             .split-slide { flex-direction: column; }
             .slide-left { width: 100%; height: 42vh; }
@@ -481,27 +401,16 @@
     <header class="top-header">
         <a href="/" class="logo-signature">Caroline Chang</a>
         
-        <!-- 정중앙 3개 메뉴 (Work 호버 시 서브메뉴 펼쳐짐) -->
         <nav class="desktop-menu">
-            <div class="menu-item-group">
-                <a href="/" class="menu-trigger active">
-                    Work
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-                </a>
-                <div class="work-submenu">
-                    <button class="submenu-btn active" data-cat="all" data-label="All Work">All</button>
-                    <button class="submenu-btn" data-cat="web" data-label="Web">Web</button>
-                    <button class="submenu-btn" data-cat="graphic" data-label="Graphic">Graphic</button>
-                    <button class="submenu-btn" data-cat="motion" data-label="Motion">Motion</button>
-                </div>
-            </div>
+            <a href="/" class="active">Work</a>
             <a href="/about">About</a>
             <a href="/contact">Contact</a>
         </nav>
 
-        <!-- 우측 현재 필터 상태 표시 -->
-        <div class="active-filter-indicator">
-            Viewing: <span id="currentFilterLabel">All Work</span>
+        <div class="category-filter" id="categoryFilter">
+            <button class="filter-pill active" data-cat="all">All (5)</button>
+            <button class="filter-pill" data-cat="digital">Digital &amp; Web</button>
+            <button class="filter-pill" data-cat="brand">Brand &amp; Visual</button>
         </div>
 
         <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menu">
@@ -510,16 +419,9 @@
         </button>
     </header>
 
-    <!-- 모바일 메뉴 -->
     <div class="mobile-menu-overlay" id="mobileMenu">
         <nav class="mobile-nav-links">
             <a href="/" class="active">Work</a>
-            <div class="mobile-sub-filters">
-                <button class="mobile-sub-btn active" data-cat="all" data-label="All Work">All</button>
-                <button class="mobile-sub-btn" data-cat="web" data-label="Web">Web</button>
-                <button class="mobile-sub-btn" data-cat="graphic" data-label="Graphic">Graphic</button>
-                <button class="mobile-sub-btn" data-cat="motion" data-label="Motion">Motion</button>
-            </div>
             <a href="/about">About</a>
             <a href="/contact">Contact</a>
         </nav>
@@ -527,116 +429,116 @@
 
     <div class="split-slider" id="slider">
         
-        <!-- 슬라이드 1: Strght Skateboards -->
-        <div class="split-slide active" data-category="web graphic motion" data-thumb="./WebStrght.webp" data-title="Strght Skateboards">
-            <div class="slide-left">
-                <img src="./strght.jpg" alt="Strght Website & Brand">
-            </div>
-            <div class="slide-right">
-                <span class="slide-eyebrow">Web &middot; Graphic &middot; Motion</span>
-                <h1 class="slide-title">Strght Skateboards</h1>
-                <p class="slide-slogan">"Small-batch skateboard artistry crafted for laid-back everyday adventure."</p>
-                <p class="slide-desc">Directed end-to-end brand storytelling across e-commerce web design, custom skateboard deck illustrations, apparel graphics, and coastal campaign video.</p>
-                <div class="case-meta-grid">
-                    <div>
-                        <div class="meta-label">Role</div>
-                        <div class="meta-value">Senior Brand &amp; Visual Designer</div>
-                    </div>
-                    <div>
-                        <div class="meta-label">Scope</div>
-                        <div class="meta-value">Web, Deck Art, Apparel, Motion</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 슬라이드 2: Frutiza Juice Bar -->
-        <div class="split-slide" data-category="web graphic motion" data-thumb="./WebJuice.webp" data-title="Frutiza Juice Bar">
+        <!-- 슬라이드 1: Frutiza Juice Bar -->
+        <div class="split-slide active" data-category="digital" data-thumb="./WebJuice.webp" data-title="Frutiza Juice Bar">
             <div class="slide-left">
                 <img src="./Web_Juice.jpg" alt="Frutiza Juice Bar">
             </div>
             <div class="slide-right">
-                <span class="slide-eyebrow">Web &middot; Brand Identity</span>
+                <span class="slide-eyebrow">Digital &amp; Brand Experience</span>
                 <h1 class="slide-title">Frutiza Juice Bar</h1>
                 <p class="slide-slogan">"Sun-drenched botanical freshness meets bold, everyday vitality."</p>
-                <p class="slide-desc">High-energy visual identity, custom fruit illustrations, and responsive online ordering flows built for quick, appetizing browsing.</p>
+                <p class="slide-desc">Led end-to-end visual direction and responsive web design, pairing vibrant art direction with streamlined online ordering flows for effortless conversion.</p>
                 <div class="case-meta-grid">
                     <div>
                         <div class="meta-label">Role</div>
                         <div class="meta-value">Senior Visual &amp; Web Designer</div>
                     </div>
                     <div>
-                        <div class="meta-label">Scope</div>
-                        <div class="meta-value">UI/UX, Illustration, Packaging</div>
+                        <div class="meta-label">Deliverables</div>
+                        <div class="meta-value">UI/UX, Brand Direction, Front-End</div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- 슬라이드 3: Eriberto's Mexican Food -->
-        <div class="split-slide" data-category="web graphic" data-thumb="./WebRestaurant.webp" data-title="Eriberto's Mexican Food">
+        <!-- 슬라이드 2: Eriberto's Mexican Food -->
+        <div class="split-slide" data-category="digital" data-thumb="./WebRestaurant.webp" data-title="Eriberto's Mexican Food">
             <div class="slide-left">
-                <img src="./Web_Mexico_Food.jpg" alt="Eriberto's Mexican Food">
+                <img src="https://raw.githubusercontent.com/thecicitime/bycaroline/d5116b63c870e99583301eb2e10043749e30a223/Web_Mexico_Food.jpg" onerror="this.onerror=null;this.src='./Web_Mexico_Food.jpg';" alt="Eriberto's Mexican Food">
             </div>
             <div class="slide-right">
-                <span class="slide-eyebrow">Web &middot; Editorial Storytelling</span>
+                <span class="slide-eyebrow">Culinary Heritage &amp; Web</span>
                 <h1 class="slide-title">Eriberto's Mexican Food</h1>
                 <p class="slide-slogan">"Three decades of authentic Mexican craftsmanship, brought to the digital table."</p>
-                <p class="slide-desc">Highlights family heritage since 1991, chef story, and handcrafted menu systems with warm editorial tones and seamless online ordering.</p>
+                <p class="slide-desc">Translated a 30+ year family culinary legacy into a warm editorial web platform with intuitive multi-location ordering and menu architecture.</p>
                 <div class="case-meta-grid">
                     <div>
                         <div class="meta-label">Role</div>
                         <div class="meta-value">Lead Digital Designer</div>
                     </div>
                     <div>
-                        <div class="meta-label">Scope</div>
-                        <div class="meta-value">Web Design, Menu System, UX</div>
+                        <div class="meta-label">Deliverables</div>
+                        <div class="meta-value">Web Design, Storytelling, Menu UX</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 슬라이드 3: Strght (스케이트보드 & 브랜드) -->
+        <div class="split-slide" data-category="brand" data-thumb="./WebStrght.webp" data-title="Strght">
+            <div class="slide-left">
+                <img src="./strght.jpg" alt="Strght">
+            </div>
+            <div class="slide-right">
+                <span class="slide-eyebrow">Brand Identity &amp; Merch</span>
+                <h1 class="slide-title">Strght Skateboards</h1>
+                <p class="slide-slogan">"Small-batch skateboard artistry crafted for laid-back everyday adventure."</p>
+                <p class="slide-desc">Unified coastal lifestyle photography, custom deck graphics, and expressive typography into a cohesive e-commerce and brand identity system.</p>
+                <div class="case-meta-grid">
+                    <div>
+                        <div class="meta-label">Role</div>
+                        <div class="meta-value">Senior Brand &amp; Graphic Designer</div>
+                    </div>
+                    <div>
+                        <div class="meta-label">Deliverables</div>
+                        <div class="meta-value">Deck Graphics, E-Commerce, Art Direction</div>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- 슬라이드 4: Garden -->
-        <div class="split-slide" data-category="web graphic" data-thumb="./WebGarden.webp" data-title="Garden">
+        <div class="split-slide" data-category="brand" data-thumb="./WebGarden.webp" data-title="Garden">
             <div class="slide-left">
-                <img src="./garden.jpg" alt="Garden Editorial">
+                 <img src="./garden.jpg" alt="Garden">
             </div>
             <div class="slide-right">
-                <span class="slide-eyebrow">Web &middot; Print &amp; Textile</span>
+                <span class="slide-eyebrow">Editorial &amp; Visual System</span>
                 <h1 class="slide-title">Botanical Living Editorial</h1>
                 <p class="slide-slogan">"Quiet botanical beauty curated for calm, modern living."</p>
-                <p class="slide-desc">Uses generous whitespace, magazine-style plant notes, and calm editorial styling across digital lookbooks and surface patterns.</p>
+                <p class="slide-desc">Designed a serene, magazine-inspired digital catalog emphasizing generous whitespace, tactile typography, and uncluttered product discovery.</p>
                 <div class="case-meta-grid">
                     <div>
                         <div class="meta-label">Role</div>
                         <div class="meta-value">Senior Visual Designer</div>
                     </div>
                     <div>
-                        <div class="meta-label">Scope</div>
-                        <div class="meta-value">Editorial, Textile, Web UI</div>
+                        <div class="meta-label">Deliverables</div>
+                        <div class="meta-value">Editorial Layout, Design System, UI</div>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- 슬라이드 5: KMI Columbaria -->
-        <div class="split-slide" data-category="web graphic" data-thumb="./WebKMI.webp" data-title="KMI Columbaria">
+        <div class="split-slide" data-category="digital" data-thumb="./WebKMI.webp" data-title="KMI Columbaria">
             <div class="slide-left">
-                <img src="./kmi.jpg" alt="KMI Columbaria">
+                 <img src="./kmi.jpg" alt="KMI Columbaria">
             </div>
             <div class="slide-right">
-                <span class="slide-eyebrow">Web &middot; B2B Catalog</span>
+                <span class="slide-eyebrow">B2B Platform &amp; Catalog</span>
                 <h1 class="slide-title">KMI Columbaria</h1>
                 <p class="slide-slogan">"Architectural permanence and precision craftsmanship in custom memorial design."</p>
-                <p class="slide-desc">Organizes custom architectural and memorial designs into a clear catalog grid with prominent consultation touchpoints for B2B buyers.</p>
+                <p class="slide-desc">Restructured a complex architectural catalog into a clear, high-trust B2B digital platform with streamlined specification and consultation pathways.</p>
                 <div class="case-meta-grid">
                     <div>
                         <div class="meta-label">Role</div>
                         <div class="meta-value">Lead Web &amp; Information Designer</div>
                     </div>
                     <div>
-                        <div class="meta-label">Scope</div>
-                        <div class="meta-value">Information Architecture, B2B UI</div>
+                        <div class="meta-label">Deliverables</div>
+                        <div class="meta-value">Information Architecture, B2B UI, Print</div>
                     </div>
                 </div>
             </div>
@@ -655,6 +557,7 @@
     </div>
 
     <script>
+        // 모바일 메뉴
         const hamburgerBtn = document.getElementById('hamburgerBtn');
         const mobileMenu = document.getElementById('mobileMenu');
 
@@ -663,12 +566,12 @@
             mobileMenu.classList.toggle('open');
         });
 
+        // 슬라이더 및 필터 로직
         const allSlides = Array.from(document.querySelectorAll('.split-slide'));
         const buttonsContainer = document.getElementById('navButtonsContainer');
         const prevBtn = document.getElementById('prevBtn');
         const nextBtn = document.getElementById('nextBtn');
-        const filterBtns = document.querySelectorAll('.submenu-btn, .mobile-sub-btn');
-        const currentFilterLabel = document.getElementById('currentFilterLabel');
+        const filterPills = document.querySelectorAll('.filter-pill');
 
         let filteredSlides = [...allSlides];
         let currentIndex = 0;
@@ -708,31 +611,20 @@
             });
         }
 
-        // 데스크톱 서브메뉴 & 모바일 필터 버튼 공통 연동
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const selectedCat = btn.dataset.cat;
-                const labelText = btn.dataset.label;
+        // 카테고리 필터 클릭
+        filterPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                filterPills.forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
 
-                filterBtns.forEach(b => {
-                    b.classList.toggle('active', b.dataset.cat === selectedCat);
-                });
-
-                if (currentFilterLabel) {
-                    currentFilterLabel.textContent = labelText;
-                }
-
+                const selectedCat = pill.dataset.cat;
                 filteredSlides = selectedCat === 'all'
                     ? [...allSlides]
-                    : allSlides.filter(s => s.dataset.category.split(' ').includes(selectedCat));
+                    : allSlides.filter(s => s.dataset.category === selectedCat);
 
                 currentIndex = 0;
                 renderNavButtons();
                 updateSlide(currentIndex);
-
-                // 모바일 메뉴 열려있으면 닫기
-                hamburgerBtn.classList.remove('open');
-                mobileMenu.classList.remove('open');
             });
         });
 
@@ -760,6 +652,7 @@
             updateSlide(currentIndex);
         }, { passive: true });
 
+        // 초기 실행
         renderNavButtons();
         updateSlide(0);
     </script>
