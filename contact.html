@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Caroline Chang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Italianno&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #F5F5F7;
+            --text-color: #111111;
+            --muted-color: #666666;
+            --accent-color: #8B9B8E;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --header-height: 81px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'EB Garamond', serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 상단 고정 헤더 */
+        .top-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 60px;
+            z-index: 1000;
+            background-color: rgba(245, 245, 247, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .logo-signature {
+            font-family: 'Italianno', cursive;
+            font-size: 2.3rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            line-height: 1;
+            padding: 4px 8px 0 0;
+        }
+
+        .desktop-menu {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 40px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.82rem;
+            letter-spacing: 0.06em;
+        }
+
+        .desktop-menu a {
+            color: var(--muted-color);
+            text-decoration: none;
+            position: relative;
+            padding: 4px 0;
+            transition: color 0.2s ease;
+        }
+
+        .desktop-menu a:hover, .desktop-menu a.active { color: var(--text-color); }
+
+        .desktop-menu a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: var(--accent-color);
+        }
+
+        .hamburger-btn {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 26px;
+            height: 18px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 1100;
+        }
+
+        .hamburger-btn span {
+            width: 100%;
+            height: 1.5px;
+            background-color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: var(--bg-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.35s ease;
+            z-index: 1050;
+        }
+
+        .mobile-menu-overlay.open { opacity: 1; visibility: visible; }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 28px;
+            font-family: 'EB Garamond', serif;
+            font-size: 2.2rem;
+        }
+
+        .mobile-nav-links a { color: var(--text-color); text-decoration: none; }
+        .mobile-nav-links a.active { color: var(--accent-color); }
+
+        .hamburger-btn.open span:nth-child(1) { transform: translateY(8.25px) rotate(45deg); }
+        .hamburger-btn.open span:nth-child(2) { transform: translateY(-8.25px) rotate(-45deg); }
+
+        /* Contact 본문 */
+        .contact-container {
+            max-width: 1180px;
+            width: 100%;
+            margin: 0 auto;
+            padding: calc(var(--header-height) + 80px) 60px 80px 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .eyebrow {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent-color);
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .contact-headline {
+            font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+            font-weight: 400;
+            line-height: 1.18;
+            margin-bottom: 20px;
+        }
+
+        .contact-desc {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: var(--muted-color);
+            line-height: 1.75;
+            margin-bottom: 36px;
+        }
+
+        /* 원클릭 이메일 복사 박스 */
+        .email-copy-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 20px;
+            background-color: #ECECEF;
+            margin-bottom: 32px;
+        }
+
+        .email-address {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .copy-btn {
+            background-color: var(--text-color);
+            color: #FFFFFF;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .copy-btn:hover { background-color: var(--accent-color); }
+
+        .social-links {
+            display: flex;
+            gap: 24px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.82rem;
+        }
+
+        .social-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            border-bottom: 1px solid var(--accent-color);
+            padding-bottom: 2px;
+            transition: color 0.2s ease;
+        }
+
+        .social-links a:hover { color: var(--accent-color); }
+
+        /* 문의 폼 */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted-color);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 0;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-color);
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-bottom-color: var(--accent-color);
+        }
+
+        .submit-btn {
+            align-self: flex-start;
+            background-color: var(--text-color);
+            color: #FFFFFF;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 14px 32px;
+            cursor: pointer;
+            transition: background-color 0.25s ease;
+        }
+
+        .submit-btn:hover { background-color: var(--accent-color); }
+
+        footer {
+            padding: 28px 60px;
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            color: var(--muted-color);
+        }
+
+        @media (max-width: 900px) {
+            :root { --header-height: 65px; }
+            .top-header { padding: 0 24px; }
+            .desktop-menu { display: none; }
+            .hamburger-btn { display: flex; }
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 48px;
+                padding: calc(var(--header-height) + 48px) 24px 64px 24px;
+            }
+            footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-header">
+        <a href="/" class="logo-signature">Caroline Chang</a>
+        <nav class="desktop-menu">
+            <a href="/">Work</a>
+            <a href="/about">About</a>
+            <a href="/contact" class="active">Contact</a>
+        </nav>
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menu">
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <div class="mobile-menu-overlay" id="mobileMenu">
+        <nav class="mobile-nav-links">
+            <a href="/">Work</a>
+            <a href="/about">About</a>
+            <a href="/contact" class="active">Contact</a>
+        </nav>
+    </div>
+
+    <main class="contact-container">
+        <div>
+            <span class="eyebrow">Get in Touch</span>
+            <h1 class="contact-headline">Let’s build something enduring together.</h1>
+            <p class="contact-desc">
+                I’m currently available for full-time Senior Designer roles, creative direction, and select brand/digital collaborations. Feel free to copy my email directly or send a note.
+            </p>
+
+            <!-- 본인 실제 이메일 주소로 변경하세요 -->
+            <div class="email-copy-box">
+                <a href="mailto:carolinechangcici@gmail.com" class="email-address" id="emailText">hello@bycaroline.design</a>
+                <button type="button" class="copy-btn" id="copyBtn">Copy</button>
+            </div>
+
+            <div class="social-links">
+                <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn &nearr;</a>
+                <a href="https://behance.net" target="_blank" rel="noopener">Behance &nearr;</a>
+                <a href="https://instagram.com" target="_blank" rel="noopener">Instagram &nearr;</a>
+            </div>
+        </div>
+
+        <!-- 이메일 클라이언트로 바로 연결되는 폼 -->
+        <form class="contact-form" id="contactForm">
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="Jane Doe" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="jane@company.com" required>
+            </div>
+            <div class="form-group">
+                <label for="subject">Inquiry Type</label>
+                <input type="text" id="subject" name="subject" placeholder="Senior Designer Role / Project Inquiry" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="4" placeholder="Tell me about the role or project..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+    </main>
+
+    <footer>
+        <span>&copy; 2026 Caroline Chang. All rights reserved.</span>
+        <span>California, United States</span>
+    </footer>
+
+    <script>
+        // 모바일 메뉴
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        hamburgerBtn.addEventListener('click', () => {
+            hamburgerBtn.classList.toggle('open');
+            mobileMenu.classList.toggle('open');
+        });
+
+        // 원클릭 이메일 복사 기능
+        const copyBtn = document.getElementById('copyBtn');
+        const emailText = document.getElementById('emailText').textContent;
+
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(emailText).then(() => {
+                copyBtn.textContent = 'Copied!';
+                setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
+            });
+        });
+
+        // 문의 폼 전송 (기본 메일 앱 연결 — 백엔드 없이 Vercel 정적 사이트에서 바로 작동)
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            window.location.href = `mailto:${emailText}?subject=${encodeURIComponent(subject + ' — from ' + name)}&body=${encodeURIComponent(message)}`;
+        });
+    </script>
+</body>
+</html>
