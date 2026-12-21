@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caroline Chang — Senior Multidisciplinary Designer</title>
+    <!-- Google Fonts: EB Garamond, Italianno, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Italianno&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #F5F5F7;       /* 지정된 배경 색상 */
+            --text-color: #111111;     /* 지정된 타이포 색상 */
+            --muted-color: #666666;    /* 서브 그레이 */
+            --accent-color: #8B9B8E;   /* 지정된 포인트 컬러 (세이지 그린) */
+            --card-bg-1: #EAEAEF;      /* 썸네일 플레이스홀더 배경 1 */
+            --card-bg-2: #DFDFE4;      /* 썸네일 플레이스홀더 배경 2 */
+            --border-color: rgba(0, 0, 0, 0.06);
+            --header-height: 81px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'EB Garamond', serif;
+            font-weight: 400;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 1. 상단 고정 헤더 */
+        .top-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 60px;
+            z-index: 1000;
+            background-color: rgba(245, 245, 247, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* 좌측 필기체 로고 (써지는 애니메이션 유지) */
+        .brand-logo {
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1100;
+        }
+
+        .signature-logo-text {
+            font-family: 'Italianno', cursive;
+            font-size: 2.35rem;
+            color: var(--accent-color);
+            white-space: nowrap;
+            display: inline-block;
+            line-height: 1;
+            padding-top: 4px;
+            clip-path: inset(0 100% 0 0);
+            animation: writeSignature 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            transition: opacity 0.25s ease;
+        }
+
+        .brand-logo:hover .signature-logo-text {
+            opacity: 0.75;
+        }
+
+        @keyframes writeSignature {
+            0% { clip-path: inset(0 100% 0 0); }
+            100% { clip-path: inset(0 0 0 0); }
+        }
+
+        /* 데스크톱 정중앙 3개 메뉴 */
+        .desktop-menu {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 40px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 400;
+            letter-spacing: 0.06em;
+        }
+
+        .desktop-menu a {
+            color: var(--muted-color);
+            text-decoration: none;
+            position: relative;
+            padding: 4px 0;
+            transition: color 0.25s ease;
+        }
+
+        .desktop-menu a:hover,
+        .desktop-menu a.active {
+            color: var(--text-color);
+        }
+
+        .desktop-menu a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: var(--accent-color);
+        }
+
+        /* 모바일 햄버거 버튼 */
+        .hamburger-btn {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 26px;
+            height: 18px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 1100;
+        }
+
+        .hamburger-btn span {
+            width: 100%;
+            height: 1.5px;
+            background-color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+
+        /* 모바일 오버레이 메뉴 */
+        .mobile-menu-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: var(--bg-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.35s ease, visibility 0.35s;
+            z-index: 1050;
+        }
+
+        .mobile-menu-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 28px;
+            font-family: 'EB Garamond', serif;
+            font-size: 2.2rem;
+        }
+
+        .mobile-nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .mobile-nav-links a:hover,
+        .mobile-nav-links a.active {
+            color: var(--accent-color);
+        }
+
+        .hamburger-btn.open span:nth-child(1) {
+            transform: translateY(8.25px) rotate(45deg);
+        }
+        .hamburger-btn.open span:nth-child(2) {
+            transform: translateY(-8.25px) rotate(-45deg);
+        }
+
+        .main-wrapper {
+            width: 100%;
+            padding-top: var(--header-height);
+        }
+
+        /* 2. 시니어 포지셔닝 히어로 섹션 */
+        .hero-section {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 72px 60px 56px 60px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .hero-eyebrow {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent-color);
+        }
+
+        .hero-headline {
+            font-family: 'EB Garamond', serif;
+            font-size: clamp(2rem, 3.6vw, 3.1rem);
+            font-weight: 400;
+            line-height: 1.22;
+            color: var(--text-color);
+            max-width: 860px;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-headline em {
+            font-style: italic;
+            color: var(--muted-color);
+        }
+
+        .hero-subtext {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 300;
+            color: var(--muted-color);
+            max-width: 640px;
+            line-height: 1.65;
+        }
+
+        /* 3. 분야별 필터 바 (All / Digital & Product / Brand & Visual / Motion & Media) */
+        .filter-bar-wrapper {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 60px 28px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: none;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            color: var(--muted-color);
+            cursor: pointer;
+            padding: 6px 0;
+            position: relative;
+            transition: color 0.2s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            color: var(--text-color);
+        }
+
+        .filter-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1.5px;
+            background-color: var(--accent-color);
+        }
+
+        .work-count {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            color: var(--muted-color);
+            letter-spacing: 0.05em;
+        }
+
+        /* 4. 셀렉티드 워크 2열 에디토리얼 그리드 */
+        .work-grid {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 60px 80px 60px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 48px 36px;
+        }
+
+        .project-card {
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .project-card.hidden {
+            display: none;
+        }
+
+        .project-thumb {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background-color: var(--card-bg-1);
+            overflow: hidden;
+        }
+
+        .project-thumb img,
+        .card-placeholder {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--card-bg-1) 0%, var(--card-bg-2) 100%);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(17, 17, 17, 0.35);
+        }
+
+        .project-card:hover .project-thumb img,
+        .project-card:hover .card-placeholder {
+            transform: scale(1.03);
+        }
+
+        /* 호버 시 우측 상단 케이스 스터디 뱃지 */
+        .view-case-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background-color: rgba(245, 245, 247, 0.92);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.06em;
+            padding: 6px 12px;
+            opacity: 0;
+            transform: translateY(-4px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .project-card:hover .view-case-badge {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+        }
+
+        .project-title {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: color 0.2s ease;
+        }
+
+        .project-card:hover .project-title {
+            color: var(--accent-color);
+        }
+
+        .project-tags {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 400;
+            color: var(--muted-color);
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+        }
+
+        /* 5. 하단 시니어 CTA & 푸터 */
+        .bottom-cta {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 56px 60px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .cta-text {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.65rem;
+            color: var(--text-color);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            text-decoration: none;
+            padding: 12px 24px;
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--text-color);
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-color);
+        }
+
+        .btn-secondary {
+            border: 1px solid rgba(17, 17, 17, 0.25);
+            color: var(--text-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-color);
+        }
+
+        footer {
+            width: 100%;
+            padding: 28px 60px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            color: var(--muted-color);
+            background-color: var(--bg-color);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: var(--muted-color);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-color);
+        }
+
+        /* 반응형 디자인 */
+        @media (max-width: 900px) {
+            :root { --header-height: 68px; }
+            .top-header { padding: 0 24px; }
+            .desktop-menu { display: none; }
+            .hamburger-btn { display: flex; }
+            .signature-logo-text { font-size: 2rem; }
+            .hero-section,
+            .filter-bar-wrapper,
+            .work-grid,
+            .bottom-cta,
+            footer {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+            .hero-section { padding-top: 48px; padding-bottom: 36px; }
+        }
+
+        @media (max-width: 768px) {
+            .work-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .project-meta {
+                flex-direction: column;
+                gap: 4px;
+            }
+            footer {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 1. 상단 고정 헤더 -->
+    <header class="top-header">
+        <!-- 좌측 필기체 로고 (Caroline Chang) -->
+        <a href="index.html" class="brand-logo" aria-label="Caroline Chang Home">
+            <span class="signature-logo-text">Caroline Chang</span>
+        </a>
+
+        <!-- 정중앙 3개 메뉴 -->
+        <nav class="desktop-menu">
+            <a href="index.html" class="active">Work</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menu">
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <!-- 모바일 전체화면 메뉴 -->
+    <div class="mobile-menu-overlay" id="mobileMenu">
+        <nav class="mobile-nav-links">
+            <a href="index.html" class="active">Work</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </div>
+
+    <main class="main-wrapper">
+        <!-- 2. 시니어 디자이너 소개 히어로 -->
+        <section class="hero-section">
+            <span class="hero-eyebrow">Senior Multidisciplinary Designer &middot; 10+ Years Experience</span>
+            <h1 class="hero-headline">
+                Crafting cohesive <em>brand systems</em>, <em>digital products</em>, and tactile visual experiences from concept to code.
+            </h1>
+            <p class="hero-subtext">
+                Over a decade of leading end-to-end design across web &amp; mobile interfaces, brand identity, illustration, apparel graphics, and motion.
+            </p>
+        </section>
+
+        <!-- 3. 분야별 필터 탭 -->
+        <div class="filter-bar-wrapper">
+            <div class="filter-tabs" role="tablist">
+                <button class="filter-btn active" data-filter="all">All Selected Work</button>
+                <button class="filter-btn" data-filter="digital">Digital &amp; Product</button>
+                <button class="filter-btn" data-filter="brand">Brand &amp; Visual</button>
+                <button class="filter-btn" data-filter="motion">Motion &amp; Media</button>
+            </div>
+            <span class="work-count" id="workCount">Showing 6 Projects</span>
+        </div>
+
+        <!-- 4. 셀렉티드 워크 2열 그리드 (대표작 6개) -->
+        <section class="work-grid" id="workGrid">
+            <!-- Project 1: Brand & Visual (통합 브랜딩 + 굿즈) -->
+            <a href="project-1.html" class="project-card" data-category="brand">
+                <div class="project-thumb">
+                    <div class="card-placeholder">Brand Identity &amp; Apparel Mockup</div>
+                    <!-- 실제 이미지 적용 시: <img src="project-1.jpg" alt="Brand Identity & Apparel"> -->
+                    <span class="view-case-badge">Case Study &rarr;</span>
+                </div>
+                <div class="project-meta">
+                    <h2 class="project-title">Integrated Brand System &amp; Merchandise</h2>
+                    <span class="project-tags">Brand Identity &middot; Apparel &middot; Packaging</span>
+                </div>
+            </a>
+
+            <!-- Project 2: Digital & Product (웹 + 코드) -->
+            <a href="project-2.html" class="project-card" data-category="digital">
+                <div class="project-thumb">
+                    <div class="card-placeholder">Web Platform &amp; Design System</div>
+                    <span class="view-case-badge">Case Study &rarr;</span>
+                </div>
+                <div class="project-meta">
+                    <h2 class="project-title">E-Commerce Web Experience &amp; Front-End</h2>
+                    <span class="project-tags">Web Design &middot; UI/UX &middot; Front-End Code</span>
+                </div>
+            </a>
+
+            <!-- Project 3: Brand & Visual (일러스트레이션 + 텍스타일/스케이트보드) -->
+            <a href="project-3.html" class="project-card" data-category="brand">
+                <div class="project-thumb">
+                    <div class="card-placeholder">Textile &amp; Skateboard Deck Series</div>
+                    <span class="view-case-badge">Case Study &rarr;</span>
+                </div>
+                <div class="project-meta">
+                    <h2 class="project-title">Custom Textile Patterns &amp; Deck Series</h2>
+                    <span class="project-tags">Illustration &middot; Surface Design &middot; Print</span>
+                </div>
+            </a>
+
+            <!-- Project 4: Digital & Product (모바일 앱 UI/UX) -->
+            <a href="project-4.html" class="project-card" data-category="digital">
+                <div class="project-thumb">
+                    <div class="card-placeholder">Mobile App UI/UX &amp; Interaction</div>
+                    <span class="view-case-badge">Case Study &rarr;</span>
+                </div>
+                <div class="project-meta">
+                    <h2 class="project-title">Lifestyle Mobile Application Design</h2>
+                    <span class="project-tags">Mobile App &middot; Product Design &middot; Prototyping</span>
+                </div>
+            </a>
+
+            <!-- Project 5: Motion & Media (모션 그래픽 + 영상) -->
+            <a href="project-5.html" class="project-card" data-category="motion">
+                <div class="project-thumb">
+                    <div class="card-placeholder">Brand Campaign Film &amp; Motion</div>
+                    <span class="view-case-badge">Case Study &rarr;</span>
+                </div>
+                <div class="project-meta">
+                    <h2 class="project-title">Visual Campaign &amp; Kinetic Identity</h2>
+                    <span class="project-tags">Motion Graphics &middot; Video Direction</span>
+                </div>
+            </a>
+
+            <!-- Project 6: Brand & Visual (스테이셔너리 + 에디토리얼) -->
+            <a href="project-6.html" class="project-card" data-category="brand">
+                <div class="project-thumb">
+                    <div class="card-placeholder">Stationery &amp; Tactile Print Collateral</div>
+                    <span class="view-case-badge">Case Study &rarr;</span>
+                </div>
+                <div class="project-meta">
+                    <h2 class="project-title">Editorial Identity &amp; Tactile Stationery</h2>
+                    <span class="project-tags">Graphic Design &middot; Typography &middot; Print</span>
+                </div>
+            </a>
+        </section>
+
+        <!-- 5. 하단 시니어 CTA 섹션 -->
+        <section class="bottom-cta">
+            <p class="cta-text">Available for Senior Design roles and select creative direction.</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="btn-primary">Get in Touch</a>
+                <a href="about.html" class="btn-secondary">About &amp; Resume</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer>
+        <span>&copy; 2026 Caroline Chang. All rights reserved.</span>
+        <div class="footer-links">
+            <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="#" target="_blank" rel="noopener">Behance</a>
+            <a href="#" target="_blank" rel="noopener">Instagram</a>
+        </div>
+    </footer>
+
+    <script>
+        // 모바일 햄버거 메뉴 토글
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        hamburgerBtn.addEventListener('click', () => {
+            hamburgerBtn.classList.toggle('open');
+            mobileMenu.classList.toggle('open');
+        });
+
+        document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburgerBtn.classList.remove('open');
+                mobileMenu.classList.remove('open');
+            });
+        });
+
+        // 프로젝트 필터링 기능
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+        const workCount = document.getElementById('workCount');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // 버튼 활성화 상태 변경
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const selectedFilter = btn.getAttribute('data-filter');
+                let visibleCount = 0;
+
+                projectCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (selectedFilter === 'all' || cardCategory === selectedFilter) {
+                        card.classList.remove('hidden');
+                        visibleCount++;
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+
+                workCount.textContent = `Showing ${visibleCount} Project${visibleCount > 1 ? 's' : ''}`;
+            });
+        });
+    </script>
+</body>
+</html>
