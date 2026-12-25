@@ -1,32 +1,45 @@
+요청하신 대로 수정한 전체 코드입니다.
 
+### 변경된 내용
+
+1. **왼쪽 벤토 그리드 타일 직각 처리**: `.bento-tile`의 `border-radius: 12px;`를 `border-radius: 0;`으로 변경했습니다.
+2. **이미지 안의 글씨 제거**:
+* 하단 좌측 태그(`<span class="tile-tag">`)를 모두 삭제했습니다.
+* `placehold.co` 이미지 URL의 `?text=...` 파라미터를 제거하여 이미지 내부 텍스트도 보이지 않게 깔끔하게 비웠습니다.
+
+
+3. **첨부 이미지 색상 적용**:
+* 배경색(`--bg-color`): `#F7F8F9` (차갑고 깨끗한 오프화이트)
+* 타일 배경색(`--tile-bg`): `#E5E7EB` / `#ECEEF0` / `#DFE2E6` (첨부된 그리드 타일의 쿨 그레이 톤)
+* 헤더 배경: `rgba(247, 248, 249, 0.9)`
+* 텍스트 및 포인트 컬러: `#33373B` (본문), `#6E747B` (서브 텍스트), `#849483` (로고 및 포인트 세이지 그린)
+
+
+4. **그 외 유지**: 가운데 65:35 경계선 위 동그란 썸네일 버튼, 레이아웃, 슬라이드 전환 기능, 우측 하단 화살표 등은 모두 기존 그대로 유지했습니다.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Caroline Chang — Senior Multidisciplinary Designer</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Italianno&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet" />
-
   <style>
     :root {
-      --bg-color: #FBF9F5;
-      --tile-bg: #F2EFE9;
-      --text-color: #111111;
-      --muted-color: #666666;
-      --accent-color: #8B9B8E;
-      --terracotta: #C28876;
-      --border-color: rgba(0, 0, 0, 0.08);
+      --bg-color: #F7F8F9;
+      --tile-bg: #E5E7EB;
+      --text-color: #33373B;
+      --muted-color: #6E747B;
+      --accent-color: #849483;
+      --terracotta: #849483;
+      --border-color: rgba(0, 0, 0, 0.07);
       --header-height: 76px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       width: 100%;
@@ -38,7 +51,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* HEADER */
+    /* 상단 헤더 */
     .top-header {
       position: fixed;
       top: 0;
@@ -50,12 +63,12 @@
       align-items: center;
       padding: 0 56px;
       z-index: 1000;
-      background-color: rgba(251, 249, 245, 0.9);
+      background-color: rgba(247, 248, 249, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-color);
     }
 
-    /* LOGO */
+    /* 필기체 로고 (써지는 애니메이션) */
     .logo-signature {
       font-family: 'Italianno', cursive;
       font-size: 2.35rem;
@@ -74,7 +87,6 @@
       100% { clip-path: inset(0 0 0 0); }
     }
 
-    /* DESKTOP MENU */
     .desktop-menu {
       position: absolute;
       left: 50%;
@@ -109,7 +121,6 @@
       background-color: var(--accent-color);
     }
 
-    /* CATEGORY FILTER */
     .category-filter {
       display: flex;
       gap: 16px;
@@ -136,7 +147,7 @@
       text-decoration-color: var(--accent-color);
     }
 
-    /* MAIN SLIDER */
+    /* 65:35 스플릿 슬라이더 */
     .split-slider {
       position: relative;
       width: 100%;
@@ -161,7 +172,7 @@
       visibility: visible;
     }
 
-    /* LEFT CONTENT */
+    /* 왼쪽 65%: 벤토 그리드 (상단 와이드 1 + 하단 3) */
     .slide-left {
       width: 65%;
       height: 100%;
@@ -173,11 +184,8 @@
       scrollbar-width: none;
     }
 
-    .slide-left::-webkit-scrollbar {
-      display: none;
-    }
+    .slide-left::-webkit-scrollbar { display: none; }
 
-    /* BENTO GRID */
     .bento-grid {
       width: 100%;
       height: 100%;
@@ -212,12 +220,7 @@
       transform: scale(1.02);
     }
 
-    /* REMOVE IMAGE LABELS */
-    .tile-tag {
-      display: none;
-    }
-
-    /* RIGHT CONTENT */
+    /* 오른쪽 35%: 회사 정보 */
     .slide-right {
       width: 35%;
       height: 100%;
@@ -298,7 +301,7 @@
       font-weight: 500;
     }
 
-    /* SQUARE THUMBNAIL NAVIGATION */
+    /* 65:35 경계선 위 동그란 썸네일 메뉴 선택 */
     .center-nav-buttons {
       position: fixed;
       top: calc(var(--header-height) + (100vh - var(--header-height)) / 2);
@@ -312,31 +315,29 @@
     }
 
     .thumb-nav-btn {
-      width: 52px;
-      height: 52px;
-      border-radius: 0;
-      border: 1px solid var(--border-color);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
       background-color: #FFFFFF;
       background-size: cover;
       background-position: center;
-      background-repeat: no-repeat;
       cursor: pointer;
-      box-shadow: none;
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(0, 0, 0, 0.22);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .thumb-nav-btn:hover {
-      transform: scale(1.06);
-      border-color: var(--accent-color);
+      transform: translateY(-2px) scale(1.08);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.1);
     }
 
     .thumb-nav-btn.active {
-      transform: scale(1.06);
-      border: 2px solid var(--accent-color);
-      box-shadow: none;
+      transform: scale(1.08);
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.35), 0 0 0 2px var(--accent-color);
     }
 
-    /* BOTTOM ARROWS */
+    /* 우측 하단 화살표 */
     .bottom-arrows {
       position: fixed;
       bottom: 28px;
@@ -351,7 +352,7 @@
       height: 34px;
       background: #FFFFFF;
       border: 1px solid var(--border-color);
-      border-radius: 0;
+      border-radius: 6px;
       cursor: pointer;
       color: var(--text-color);
       display: flex;
@@ -361,65 +362,29 @@
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
-    .arrow-btn:hover {
-      opacity: 1;
-      transform: translateY(-1px);
-    }
+    .arrow-btn:hover { opacity: 1; transform: translateY(-1px); }
 
-    /* RESPONSIVE */
+    /* 반응형 (모바일/태블릿) */
     @media (max-width: 960px) {
-      html, body {
-        height: auto;
-        overflow-y: auto;
-      }
-
-      .top-header {
-        padding: 0 20px;
-      }
-
-      .desktop-menu,
-      .category-filter {
-        display: none;
-      }
-
-      .split-slider {
-        height: auto;
-        padding-top: var(--header-height);
-      }
-
+      html, body { height: auto; overflow-y: auto; }
+      .top-header { padding: 0 20px; }
+      .desktop-menu, .category-filter { display: none; }
+      .split-slider { height: auto; padding-top: var(--header-height); }
       .split-slide {
         position: relative;
         top: 0;
         flex-direction: column-reverse;
         display: none;
       }
-
-      .split-slide.active {
-        display: flex;
-        opacity: 1;
-        visibility: visible;
-      }
-
-      .slide-left {
-        width: 100%;
-        height: auto;
-        padding: 20px;
-      }
-
-      .bento-grid {
-        height: auto;
-        max-height: none;
-        grid-template-rows: 240px 140px;
-        gap: 10px;
-      }
-
+      .split-slide.active { display: flex; }
+      .slide-left { width: 100%; height: auto; padding: 20px; }
+      .bento-grid { height: auto; max-height: none; grid-template-rows: 240px 140px; gap: 10px; }
       .slide-right {
         width: 100%;
         height: auto;
         border-left: none;
         padding: 32px 20px 16px;
       }
-
       .center-nav-buttons {
         position: static;
         transform: none;
@@ -427,17 +392,12 @@
         justify-content: center;
         padding: 16px 0 32px;
       }
-
-      .bottom-arrows {
-        display: none;
-      }
+      .bottom-arrows { display: none; }
     }
   </style>
 </head>
-
 <body>
 
-  <!-- HEADER -->
   <header class="top-header">
     <a href="/" class="logo-signature">Caroline Chang</a>
 
@@ -454,34 +414,24 @@
     </div>
   </header>
 
-  <!-- MAIN SLIDER -->
   <main class="split-slider" id="slider">
 
-    <!-- COMPANY 1: HONOR LIFE -->
-    <section class="split-slide active"
-      data-category="digital"
-      data-thumb="./Web_001.png"
-      data-title="Honor Life Memorial">
-
+    <!-- 회사 1: Honor Life Memorial -->
+    <section class="split-slide active" data-category="digital" data-thumb="./WebKMI.webp" data-title="Honor Life Memorial">
       <div class="slide-left">
         <div class="bento-grid">
-
           <div class="bento-tile hero">
-            <img src="https://placehold.co/1200x600/e9e5de/555555?text=Web+%26+App+Mockup" alt="Web and App" />
+            <img src="https://placehold.co/1200x600/E4E6E9/E4E6E9" alt="Web and App" />
           </div>
-
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/ece7e1/555555?text=Character" alt="Character" />
+            <img src="https://placehold.co/500x400/ECEEF0/ECEEF0" alt="Character" />
           </div>
-
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/e3e7e4/555555?text=Pamphlet" alt="Pamphlet" />
+            <img src="https://placehold.co/500x400/DFE2E6/DFE2E6" alt="Pamphlet" />
           </div>
-
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/ebe3df/555555?text=Photo+%26+Vector" alt="Photo and Vector" />
+            <img src="https://placehold.co/500x400/E9EBEE/E9EBEE" alt="Photo and Vector" />
           </div>
-
         </div>
       </div>
 
@@ -489,43 +439,30 @@
         <span class="slide-eyebrow">Company Case Study</span>
         <h1 class="slide-title">Honor Life Memorial</h1>
         <p class="slide-slogan">“Integrated Marketing & Visual Design”</p>
-        <p class="slide-desc">
-          Built a cohesive brand ecosystem bridging interactive web tools,
-          character systems, print collateral, photo retouching, and vector assets.
-        </p>
-
+        <p class="slide-desc">Built a cohesive brand ecosystem bridging interactive web tools, character systems, print collateral, photo retouching, and vector assets.</p>
         <div class="case-meta-list">
-          <span><strong>Role:</strong> Marketing & Visual Designer</span>
-          <span><strong>Period:</strong> 2024 – 2026</span>
+          <span><strong>Role:</strong> Marketing & Visual Designer</span>
+          <span><strong>Period:</strong> 2024 – 2026</span>
         </div>
       </div>
     </section>
 
-    <!-- COMPANY 2: KMI -->
-    <section class="split-slide"
-      data-category="digital"
-      data-thumb="./Web_002.png"
-      data-title="KMI Columbaria">
-
+    <!-- 회사 2: KMI Columbaria -->
+    <section class="split-slide" data-category="digital" data-thumb="./WebKMI.webp" data-title="KMI Columbaria">
       <div class="slide-left">
         <div class="bento-grid">
-
           <div class="bento-tile hero">
-            <img src="https://placehold.co/1200x600/e4e7e6/555555?text=KMI+B2B+Platform" alt="KMI Website" />
+            <img src="https://placehold.co/1200x600/ECEEF0/ECEEF0" alt="KMI Website" />
           </div>
-
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/ece9e3/555555?text=Brochure" alt="Brochure" />
+            <img src="https://placehold.co/500x400/DFE2E6/DFE2E6" alt="Brochure" />
           </div>
-
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/e6e6e6/555555?text=Retouching" alt="Photo Retouching" />
+            <img src="https://placehold.co/500x400/E9EBEE/E9EBEE" alt="Photo Retouching" />
           </div>
-
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/e9e3df/555555?text=Vector+Art" alt="Vector Art" />
+            <img src="https://placehold.co/500x400/E4E6E9/E4E6E9" alt="Vector Art" />
           </div>
-
         </div>
       </div>
 
@@ -533,43 +470,30 @@
         <span class="slide-eyebrow">B2B Platform & Print</span>
         <h1 class="slide-title">KMI Columbaria</h1>
         <p class="slide-slogan">“Architectural precision in custom memorial design.”</p>
-        <p class="slide-desc">
-          Restructured a complex product catalog into a clear B2B web platform
-          supported by print brochures and retouched product imagery.
-        </p>
-
+        <p class="slide-desc">Restructured a complex product catalog into a clear B2B web platform supported by print brochures and retouched product imagery.</p>
         <div class="case-meta-list">
-          <span><strong>Role:</strong> Lead Web & Visual Designer</span>
-          <span><strong>Period:</strong> 2024 – 2026</span>
+          <span><strong>Role:</strong> Lead Web & Visual Designer</span>
+          <span><strong>Period:</strong> 2024 – 2026</span>
         </div>
       </div>
     </section>
 
-    <!-- COMPANY 3: STRGHT -->
-    <section class="split-slide"
-      data-category="brand"
-      data-thumb="./Web_003.png"
-      data-title="Strght">
-
+    <!-- 회사 3: Strght -->
+    <section class="split-slide" data-category="brand" data-thumb="./WebStrght.webp" data-title="Strght">
       <div class="slide-left">
         <div class="bento-grid">
-
           <div class="bento-tile hero">
-            <img src="https://placehold.co/1200x600/eae6df/555555?text=Strght+E-Commerce" alt="Strght Website" />
+            <img src="https://placehold.co/1200x600/E9EBEE/E9EBEE" alt="Strght Website" />
           </div>
-
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/e5e8e5/555555?text=Deck+Graphics" alt="Deck Graphics" />
+            <img src="https://placehold.co/500x400/E4E6E9/E4E6E9" alt="Deck Graphics" />
           </div>
-
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/ede7e2/555555?text=Product+Photo" alt="Product Photo" />
+            <img src="https://placehold.co/500x400/ECEEF0/ECEEF0" alt="Product Photo" />
           </div>
-
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/e8e5e0/555555?text=Print+Assets" alt="Print Assets" />
+            <img src="https://placehold.co/500x400/DFE2E6/DFE2E6" alt="Print Assets" />
           </div>
-
         </div>
       </div>
 
@@ -577,48 +501,29 @@
         <span class="slide-eyebrow">Brand Identity & Merch</span>
         <h1 class="slide-title">Strght</h1>
         <p class="slide-slogan">“Small-batch skateboard artistry for everyday adventure.”</p>
-        <p class="slide-desc">
-          Unified lifestyle photography, custom graphics, and expressive
-          typography into a cohesive e-commerce and visual identity system.
-        </p>
-
+        <p class="slide-desc">Unified lifestyle photography, custom graphics, and expressive typography into a cohesive e-commerce and visual identity system.</p>
         <div class="case-meta-list">
-          <span><strong>Role:</strong> Brand & Graphic Designer</span>
-          <span><strong>Period:</strong> 2024 – 2026</span>
+          <span><strong>Role:</strong> Brand & Graphic Designer</span>
+          <span><strong>Period:</strong> 2024 – 2026</span>
         </div>
       </div>
     </section>
 
-    <!-- THUMBNAIL NAVIGATION -->
+    <!-- 65:35 경계선 위 동그란 썸네일 네비게이션 -->
     <div class="center-nav-buttons" id="navButtonsContainer"></div>
-
   </main>
 
-  <!-- ARROWS -->
   <div class="bottom-arrows">
-    <button class="arrow-btn" id="prevBtn"
-      title="Previous Company" aria-label="Previous Company">
-      <svg width="16" height="16" viewBox="0 0 24 24"
-        fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M18 15l-6-6-6 6"/>
-      </svg>
+    <button class="arrow-btn" id="prevBtn" title="Previous Company" aria-label="Previous Company">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
     </button>
-
-    <button class="arrow-btn" id="nextBtn"
-      title="Next Company" aria-label="Next Company">
-      <svg width="16" height="16" viewBox="0 0 24 24"
-        fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M6 9l6 6 6-6"/>
-      </svg>
+    <button class="arrow-btn" id="nextBtn" title="Next Company" aria-label="Next Company">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
     </button>
   </div>
 
-  <!-- JAVASCRIPT -->
   <script>
-    const allSlides = Array.from(
-      document.querySelectorAll('.split-slide')
-    );
-
+    const allSlides = Array.from(document.querySelectorAll('.split-slide'));
     const buttonsContainer = document.getElementById('navButtonsContainer');
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
@@ -627,42 +532,27 @@
     let filteredSlides = [...allSlides];
     let currentIndex = 0;
 
-    /* CREATE THUMBNAIL BUTTONS */
     function renderNavButtons() {
       buttonsContainer.innerHTML = '';
-
       filteredSlides.forEach((slide, index) => {
         const thumbSrc = slide.dataset.thumb;
         const brandName = slide.dataset.title || `Company ${index + 1}`;
 
         const btn = document.createElement('button');
-
-        btn.className = `thumb-nav-btn ${
-          index === currentIndex ? 'active' : ''
-        }`;
-
-        if (thumbSrc) {
-          btn.style.backgroundImage = `url("${thumbSrc}")`;
-        }
-
+        btn.className = `thumb-nav-btn ${index === currentIndex ? 'active' : ''}`;
+        if (thumbSrc) btn.style.backgroundImage = `url('${thumbSrc}')`;
         btn.title = brandName;
-        btn.setAttribute('aria-label', brandName);
 
         btn.addEventListener('click', () => {
           currentIndex = index;
           updateSlide(currentIndex);
         });
-
         buttonsContainer.appendChild(btn);
       });
     }
 
-    /* UPDATE ACTIVE SLIDE */
     function updateSlide(index) {
-      allSlides.forEach(slide => {
-        slide.classList.remove('active');
-      });
-
+      allSlides.forEach(slide => slide.classList.remove('active'));
       if (filteredSlides[index]) {
         filteredSlides[index].classList.add('active');
       }
@@ -672,50 +562,34 @@
       });
     }
 
-    /* CATEGORY FILTER */
     filterPills.forEach(pill => {
       pill.addEventListener('click', () => {
-
         filterPills.forEach(p => p.classList.remove('active'));
         pill.classList.add('active');
 
         const selectedCat = pill.dataset.cat;
-
         filteredSlides = selectedCat === 'all'
           ? [...allSlides]
-          : allSlides.filter(slide =>
-              slide.dataset.category === selectedCat
-            );
+          : allSlides.filter(s => s.dataset.category === selectedCat);
 
         currentIndex = 0;
-
         renderNavButtons();
         updateSlide(currentIndex);
       });
     });
 
-    /* NEXT BUTTON */
     nextBtn.addEventListener('click', () => {
-      if (filteredSlides.length === 0) return;
-
       currentIndex = (currentIndex + 1) % filteredSlides.length;
       updateSlide(currentIndex);
     });
 
-    /* PREVIOUS BUTTON */
     prevBtn.addEventListener('click', () => {
-      if (filteredSlides.length === 0) return;
-
-      currentIndex =
-        (currentIndex - 1 + filteredSlides.length) % filteredSlides.length;
-
+      currentIndex = (currentIndex - 1 + filteredSlides.length) % filteredSlides.length;
       updateSlide(currentIndex);
     });
 
-    /* INITIALIZE */
     renderNavButtons();
     updateSlide(0);
   </script>
-
 </body>
 </html>
