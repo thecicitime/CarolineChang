@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Caroline Chang — Senior Multidisciplinary Designer</title>
+  <title>Work — Caroline Chang</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Italianno&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet" />
@@ -14,6 +14,7 @@
       --text-color: #33373B;
       --muted-color: #6E747B;
       --accent-color: #849483;
+      --terracotta: #849483;
       --border-color: rgba(0, 0, 0, 0.07);
       --header-height: 76px;
     }
@@ -21,14 +22,15 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
-      min-height: 100%;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
       background-color: var(--bg-color);
       color: var(--text-color);
       font-family: 'EB Garamond', serif;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 상단 헤더 (기존과 동일) */
     .top-header {
       position: fixed;
       top: 0;
@@ -123,79 +125,269 @@
       text-decoration-color: var(--accent-color);
     }
 
-    /* 소개 문장 영역 (이름/메뉴 제외) */
-    .intro-band {
-      padding: calc(var(--header-height) + 64px) 28px 60px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-    }
-
-    .intro-statement {
-      max-width: 680px;
-      font-family: 'EB Garamond', serif;
-      font-style: italic;
-      font-size: clamp(1.15rem, 1.8vw, 1.42rem);
-      line-height: 1.65;
-      color: var(--muted-color);
-    }
-
-    /* 6개 플러시 갤러리 (3x2) */
-    .gallery-grid {
+    .split-slider {
+      position: relative;
       width: 100%;
+      height: 100vh;
+      padding-top: var(--header-height);
+    }
+
+    .split-slide {
+      position: absolute;
+      top: var(--header-height);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.6s;
+    }
+
+    .split-slide.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .slide-left {
+      width: 65%;
+      height: 100%;
+      padding: 0;
+      display: flex;
+      align-items: stretch;
+      justify-content: stretch;
+      overflow: hidden;
+    }
+
+    .bento-grid {
+      width: 100%;
+      height: 100%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 1.35fr 1fr;
       gap: 0;
     }
 
-    .gallery-tile {
+    .bento-tile {
       position: relative;
-      aspect-ratio: 4 / 3;
       background-color: var(--tile-bg);
+      border: none;
+      border-radius: 0;
       overflow: hidden;
-      display: block;
-      text-decoration: none;
     }
 
-    .gallery-tile img {
+    .bento-tile.hero {
+      grid-column: span 3;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+    }
+
+    .bento-tile.hero::-webkit-scrollbar { width: 6px; }
+    .bento-tile.hero::-webkit-scrollbar-thumb {
+      background-color: rgba(0, 0, 0, 0.2);
+      border-radius: 3px;
+    }
+
+    .bento-tile.hero img {
+      width: 100%;
+      height: auto;
+      min-height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: none;
+    }
+
+    .bento-tile:not(.hero) { cursor: zoom-in; }
+
+    .bento-tile img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: top center;
       display: block;
-      transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+      transform: scale(1.01);
+      transition: transform 0.4s ease;
     }
 
-    .gallery-tile:hover img {
-      transform: scale(1.04);
-    }
+    .bento-tile:not(.hero):hover img { transform: scale(1.04); }
 
-    .gallery-caption {
-      position: absolute;
-      inset: 0;
+    .slide-right {
+      width: 35%;
+      height: 100%;
+      padding: 40px 56px 40px 52px;
+      border-left: 1px solid var(--border-color);
       display: flex;
-      align-items: flex-end;
-      padding: 24px 28px;
-      background: linear-gradient(to top, rgba(17, 17, 17, 0.42), transparent 55%);
-      color: #FBF9F5;
-      font-family: 'EB Garamond', serif;
-      font-size: 1.35rem;
-      letter-spacing: 0.01em;
-      opacity: 0;
-      transition: opacity 0.3s ease;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
     }
 
-    .gallery-tile:hover .gallery-caption {
-      opacity: 1;
+    .slide-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-color);
+      margin-bottom: 12px;
+    }
+
+    .slide-title {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(2rem, 2.8vw, 2.9rem);
+      font-weight: 400;
+      color: var(--text-color);
+      line-height: 1.12;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .slide-slogan {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--muted-color);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .slide-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.83rem;
+      font-weight: 300;
+      color: var(--text-color);
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    .case-meta-list {
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted-color);
+    }
+
+    .case-meta-list span { display: flex; align-items: center; gap: 8px; }
+    .case-meta-list span::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--terracotta);
+      flex-shrink: 0;
+    }
+    .case-meta-list strong { color: var(--text-color); font-weight: 500; }
+
+    .center-nav-buttons {
+      position: fixed;
+      top: calc(var(--header-height) + (100vh - var(--header-height)) / 2);
+      left: 65%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      z-index: 200;
+    }
+
+    .thumb-nav-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background-color: #FFFFFF;
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(0, 0, 0, 0.22);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .thumb-nav-btn:hover {
+      transform: translateY(-2px) scale(1.08);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .thumb-nav-btn.active {
+      transform: scale(1.08);
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.35), 0 0 0 2px var(--accent-color);
+    }
+
+    .bottom-arrows {
+      position: fixed;
+      bottom: 28px;
+      right: 52px;
+      display: flex;
+      gap: 8px;
+      z-index: 100;
+    }
+
+    .arrow-btn {
+      width: 34px;
+      height: 34px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--text-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.75;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .arrow-btn:hover { opacity: 1; transform: translateY(-1px); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      cursor: zoom-out;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .lightbox.open { opacity: 1; visibility: visible; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 90vh;
+      object-fit: contain;
+      display: block;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      cursor: zoom-out;
     }
 
     @media (max-width: 960px) {
+      html, body { height: auto; overflow-y: auto; }
       .top-header { padding: 0 20px; }
       .desktop-menu, .category-filter { display: none; }
-      .intro-band { padding: calc(var(--header-height) + 44px) 20px 40px; }
-      .gallery-grid { grid-template-columns: 1fr; }
-      .gallery-caption { opacity: 1; }
+      .split-slider { height: auto; padding-top: var(--header-height); }
+      .split-slide { position: relative; top: 0; flex-direction: column-reverse; display: none; }
+      .split-slide.active { display: flex; }
+      .slide-left { width: 100%; height: auto; padding: 0; }
+      .bento-grid { height: auto; max-height: none; grid-template-rows: 240px 140px; gap: 0; }
+      .slide-right { width: 100%; height: auto; border-left: none; padding: 32px 20px 16px; }
+      .center-nav-buttons {
+        position: static;
+        transform: none;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 16px 0 32px;
+      }
+      .bottom-arrows { display: none; }
     }
   </style>
 </head>
@@ -205,7 +397,7 @@
     <a href="./index.html" class="logo-signature">Caroline Chang</a>
 
     <nav class="desktop-menu">
-      <a href="./work.html">Work</a>
+      <a href="./work.html" class="active">Work</a>
       <a href="./about.html">About</a>
       <a href="./contact.html">Contact</a>
     </nav>
@@ -217,55 +409,273 @@
     </div>
   </header>
 
-  <main>
-    <section class="intro-band" aria-label="Introduction">
-      <p class="intro-statement">
-        Exploring visual expression through drawing, illustration, photography, video production, web design, and code.
-      </p>
+  <main class="split-slider" id="slider">
+    <section class="split-slide active" data-project="garden" data-category="brand" data-thumb="./images/garden-thumb.webp" data-title="Garden">
+      <div class="slide-left">
+        <div class="bento-grid">
+          <div class="bento-tile hero"><img src="./images/garden-main.webp" alt="Garden Hero" /></div>
+          <div class="bento-tile"><img src="./images/garden-01.webp" alt="Garden Visual 1" /></div>
+          <div class="bento-tile"><img src="./images/garden-02.webp" alt="Garden Visual 2" /></div>
+          <div class="bento-tile"><img src="./images/garden-03.webp" alt="Garden Visual 3" /></div>
+        </div>
+      </div>
+      <div class="slide-right">
+        <span class="slide-eyebrow">Botanical & Brand Experience</span>
+        <h1 class="slide-title">Garden</h1>
+        <p class="slide-slogan">“Organic storytelling through visual harmony.”</p>
+        <p class="slide-desc">Created serene visual identities, spatial signage, and digital touchpoints inspired by natural textures and botanical palettes.</p>
+        <div class="case-meta-list">
+          <span><strong>Role:</strong> Brand & Visual Designer</span>
+          <span><strong>Period:</strong> 2024 – 2026</span>
+        </div>
+      </div>
     </section>
 
-    <section class="gallery-grid" aria-label="Featured Work">
-      <a class="gallery-tile" href="./work.html?project=garden">
-        <img src="./images/garden-main.webp" alt="Garden" />
-        <span class="gallery-caption">Garden</span>
-      </a>
-
-      <a class="gallery-tile" href="./work.html?project=strght">
-        <img src="./images/strght-main.webp" alt="Strght" />
-        <span class="gallery-caption">Strght</span>
-      </a>
-
-      <a class="gallery-tile" href="./work.html?project=rayzist">
-        <img src="./images/rayzist-main.webp" alt="Rayzist" />
-        <span class="gallery-caption">Rayzist</span>
-      </a>
-
-      <a class="gallery-tile" href="./work.html?project=honorlife">
-        <img src="./images/honorlife-main.webp" alt="Honor Life Memorial" />
-        <span class="gallery-caption">Honor Life Memorial</span>
-      </a>
-
-      <a class="gallery-tile" href="./work.html?project=mexican">
-        <img src="./images/mexican-main.webp" alt="Eriberto's Mexican Food" />
-        <span class="gallery-caption">Eriberto's Mexican Food</span>
-      </a>
-
-      <a class="gallery-tile" href="./work.html?project=textile">
-        <img src="./images/textile-main.webp" alt="Textile" />
-        <span class="gallery-caption">Textile</span>
-      </a>
+    <section class="split-slide" data-project="strght" data-category="brand" data-thumb="./images/strght-thumb.webp" data-title="Strght">
+      <div class="slide-left">
+        <div class="bento-grid">
+          <div class="bento-tile hero"><img src="./images/strght-main.webp" alt="Strght Website" /></div>
+          <div class="bento-tile"><img src="./images/strght-01.webp" alt="Deck Graphics" /></div>
+          <div class="bento-tile"><img src="./images/strght-02.webp" alt="Product Photo" /></div>
+          <div class="bento-tile"><img src="./images/strght-03.webp" alt="Print Assets" /></div>
+        </div>
+      </div>
+      <div class="slide-right">
+        <span class="slide-eyebrow">Brand Identity & Merch</span>
+        <h1 class="slide-title">Strght</h1>
+        <p class="slide-slogan">“Small-batch skateboard artistry for everyday adventure.”</p>
+        <p class="slide-desc">Unified lifestyle photography, custom graphics, and expressive typography into a cohesive e-commerce and visual identity system.</p>
+        <div class="case-meta-list">
+          <span><strong>Role:</strong> Brand & Graphic Designer</span>
+          <span><strong>Period:</strong> 2024 – 2026</span>
+        </div>
+      </div>
     </section>
+
+    <section class="split-slide" data-project="rayzist" data-category="digital" data-thumb="./images/rayzist-thumb.webp" data-title="Rayzist">
+      <div class="slide-left">
+        <div class="bento-grid">
+          <div class="bento-tile hero"><img src="./images/rayzist-main.webp" alt="Rayzist Hero" /></div>
+          <div class="bento-tile"><img src="./images/rayzist-01.webp" alt="Rayzist Visual 1" /></div>
+          <div class="bento-tile"><img src="./images/rayzist-02.webp" alt="Rayzist Visual 2" /></div>
+          <div class="bento-tile"><img src="./images/rayzist-03.webp" alt="Rayzist Visual 3" /></div>
+        </div>
+      </div>
+      <div class="slide-right">
+        <span class="slide-eyebrow">Photomask & Digital Design</span>
+        <h1 class="slide-title">Rayzist</h1>
+        <p class="slide-slogan">“Precision sandcarving systems and visual assets.”</p>
+        <p class="slide-desc">Developed product catalogs, web interfaces, and technical illustrations tailored for creative makers and industrial clients.</p>
+        <div class="case-meta-list">
+          <span><strong>Role:</strong> Web & Graphic Designer</span>
+          <span><strong>Period:</strong> 2024 – 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="split-slide" data-project="honorlife" data-category="digital" data-thumb="./images/honorlife-thumb.webp" data-title="Honor Life Memorial">
+      <div class="slide-left">
+        <div class="bento-grid">
+          <div class="bento-tile hero"><img src="./images/honorlife-main.webp" alt="Web and App" /></div>
+          <div class="bento-tile"><img src="./images/honorlife-01.webp" alt="Character" /></div>
+          <div class="bento-tile"><img src="./images/honorlife-02.webp" alt="Pamphlet" /></div>
+          <div class="bento-tile"><img src="./images/honorlife-03.webp" alt="Photo and Vector" /></div>
+        </div>
+      </div>
+      <div class="slide-right">
+        <span class="slide-eyebrow">Company Case Study</span>
+        <h1 class="slide-title">Honor Life Memorial</h1>
+        <p class="slide-slogan">“Integrated Marketing & Visual Design”</p>
+        <p class="slide-desc">Built a cohesive brand ecosystem bridging interactive web tools, character systems, print collateral, photo retouching, and vector assets.</p>
+        <div class="case-meta-list">
+          <span><strong>Role:</strong> Marketing & Visual Designer</span>
+          <span><strong>Period:</strong> 2024 – 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="split-slide" data-project="mexican" data-category="brand" data-thumb="./images/mexican-thumb.webp" data-title="Eriberto's Mexican Food">
+      <div class="slide-left">
+        <div class="bento-grid">
+          <div class="bento-tile hero"><img src="./images/mexican-main.webp" alt="Eriberto's Hero" /></div>
+          <div class="bento-tile"><img src="./images/mexican-01.webp" alt="Menu Design" /></div>
+          <div class="bento-tile"><img src="./images/mexican-02.webp" alt="Food Photography" /></div>
+          <div class="bento-tile"><img src="./images/mexican-03.webp" alt="Packaging" /></div>
+        </div>
+      </div>
+      <div class="slide-right">
+        <span class="slide-eyebrow">Hospitality & Print</span>
+        <h1 class="slide-title">Eriberto's Mexican Food</h1>
+        <p class="slide-slogan">“Bold flavors reflected in vibrant brand collateral.”</p>
+        <p class="slide-desc">Designed appetizing menu boards, promotional flyers, and takeout branding that capture authentic local charm.</p>
+        <div class="case-meta-list">
+          <span><strong>Role:</strong> Print & Brand Designer</span>
+          <span><strong>Period:</strong> 2024 – 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="split-slide" data-project="textile" data-category="brand" data-thumb="./images/textile-thumb.webp" data-title="Textile">
+      <div class="slide-left">
+        <div class="bento-grid">
+          <div class="bento-tile hero"><img src="./images/textile-main.webp" alt="Textile Hero" /></div>
+          <div class="bento-tile"><img src="./images/textile-01.webp" alt="Textile Pattern 1" /></div>
+          <div class="bento-tile"><img src="./images/textile-02.webp" alt="Textile Pattern 2" /></div>
+          <div class="bento-tile"><img src="./images/textile-03.webp" alt="Textile Swatches" /></div>
+        </div>
+      </div>
+      <div class="slide-right">
+        <span class="slide-eyebrow">Surface Pattern & Material</span>
+        <h1 class="slide-title">Textile</h1>
+        <p class="slide-slogan">“Tactile patterns crafted for modern surfaces.”</p>
+        <p class="slide-desc">Explored repeating motifs, colorways, and fabric textures translated into print-ready textile collections.</p>
+        <div class="case-meta-list">
+          <span><strong>Role:</strong> Textile & Surface Designer</span>
+          <span><strong>Period:</strong> 2024 – 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="split-slide" data-project="mood" data-category="digital" data-thumb="./images/mood-thumb.webp" data-title="moodboard">
+      <div class="slide-left">
+        <div class="bento-grid">
+          <div class="bento-tile hero"><img src="./images/mood-main.webp" alt="Moodboard Hero" /></div>
+          <div class="bento-tile"><img src="./images/mood-01.webp" alt="Color Study" /></div>
+          <div class="bento-tile"><img src="./images/mood-02.webp" alt="Typography" /></div>
+          <div class="bento-tile"><img src="./images/mood-03.webp" alt="References" /></div>
+        </div>
+      </div>
+      <div class="slide-right">
+        <span class="slide-eyebrow">Visual Direction & Archive</span>
+        <h1 class="slide-title">moodboard</h1>
+        <p class="slide-slogan">“Curated inspirations, palettes, and typographic studies.”</p>
+        <p class="slide-desc">A living collection of color explorations, editorial layouts, and experimental visuals guiding future design concepts.</p>
+        <div class="case-meta-list">
+          <span><strong>Role:</strong> Art Direction & Curation</span>
+          <span><strong>Period:</strong> Ongoing</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="center-nav-buttons" id="navButtonsContainer"></div>
   </main>
 
+  <div class="bottom-arrows">
+    <button class="arrow-btn" id="prevBtn" title="Previous Project" aria-label="Previous Project">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+    <button class="arrow-btn" id="nextBtn" title="Next Project" aria-label="Next Project">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
   <script>
-    document.querySelectorAll('.filter-pill').forEach(pill => {
-      pill.addEventListener('click', () => {
-        const cat = pill.dataset.cat;
-        window.location.href = cat === 'all'
-          ? './work.html'
-          : `./work.html?cat=${encodeURIComponent(cat)}`;
+    const allSlides = Array.from(document.querySelectorAll('.split-slide'));
+    const buttonsContainer = document.getElementById('navButtonsContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    let filteredSlides = [...allSlides];
+    let currentIndex = 0;
+
+    function renderNavButtons() {
+      buttonsContainer.innerHTML = '';
+      filteredSlides.forEach((slide, index) => {
+        const thumbSrc = slide.dataset.thumb;
+        const brandName = slide.dataset.title || `Project ${index + 1}`;
+        const btn = document.createElement('button');
+        btn.className = `thumb-nav-btn ${index === currentIndex ? 'active' : ''}`;
+        if (thumbSrc) btn.style.backgroundImage = `url('${thumbSrc}')`;
+        btn.title = brandName;
+        btn.setAttribute('aria-label', brandName);
+        btn.addEventListener('click', () => {
+          currentIndex = index;
+          updateSlide(currentIndex);
+        });
+        buttonsContainer.appendChild(btn);
+      });
+    }
+
+    function updateSlide(index) {
+      allSlides.forEach(slide => slide.classList.remove('active'));
+      if (filteredSlides[index]) {
+        filteredSlides[index].classList.add('active');
+        const heroTile = filteredSlides[index].querySelector('.bento-tile.hero');
+        if (heroTile) heroTile.scrollTop = 0;
+      }
+      document.querySelectorAll('.thumb-nav-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === index);
+      });
+    }
+
+    function applyFilter(selectedCat, targetProject = '') {
+      filterPills.forEach(p => p.classList.toggle('active', p.dataset.cat === selectedCat));
+      filteredSlides = selectedCat === 'all'
+        ? [...allSlides]
+        : allSlides.filter(s => s.dataset.category === selectedCat);
+
+      const foundIdx = targetProject
+        ? filteredSlides.findIndex(s => s.dataset.project === targetProject)
+        : -1;
+
+      if (targetProject && foundIdx === -1 && selectedCat !== 'all') {
+        filteredSlides = [...allSlides];
+        filterPills.forEach(p => p.classList.toggle('active', p.dataset.cat === 'all'));
+        const allIdx = filteredSlides.findIndex(s => s.dataset.project === targetProject);
+        currentIndex = allIdx >= 0 ? allIdx : 0;
+      } else {
+        currentIndex = foundIdx >= 0 ? foundIdx : 0;
+      }
+
+      renderNavButtons();
+      updateSlide(currentIndex);
+    }
+
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => applyFilter(pill.dataset.cat));
+    });
+
+    nextBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % filteredSlides.length;
+      updateSlide(currentIndex);
+    });
+
+    prevBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + filteredSlides.length) % filteredSlides.length;
+      updateSlide(currentIndex);
+    });
+
+    document.querySelectorAll('.bento-tile:not(.hero) img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
       });
     });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImg.src = '';
+    }
+
+    lightbox.addEventListener('click', closeLightbox);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initialCat = params.get('cat') || 'all';
+    const initialProject = params.get('project') || '';
+    applyFilter(initialCat, initialProject);
   </script>
 </body>
 </html>
