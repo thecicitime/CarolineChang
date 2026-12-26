@@ -28,7 +28,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 상단 헤더 (기존과 동일) */
+    /* 상단 헤더 */
     .top-header {
       position: fixed;
       top: 0;
@@ -123,7 +123,7 @@
       text-decoration-color: var(--accent-color);
     }
 
-    /* 소개 문장 영역 (이름/메뉴 제외) */
+    /* 소개 문장 영역 */
     .intro-band {
       padding: calc(var(--header-height) + 64px) 28px 60px;
       display: flex;
@@ -162,6 +162,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: top center;
       display: block;
       transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1);
     }
@@ -170,31 +171,11 @@
       transform: scale(1.04);
     }
 
-    .gallery-caption {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: flex-end;
-      padding: 24px 28px;
-      background: linear-gradient(to top, rgba(17, 17, 17, 0.42), transparent 55%);
-      color: #FBF9F5;
-      font-family: 'EB Garamond', serif;
-      font-size: 1.35rem;
-      letter-spacing: 0.01em;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .gallery-tile:hover .gallery-caption {
-      opacity: 1;
-    }
-
     @media (max-width: 960px) {
       .top-header { padding: 0 20px; }
       .desktop-menu, .category-filter { display: none; }
       .intro-band { padding: calc(var(--header-height) + 44px) 20px 40px; }
       .gallery-grid { grid-template-columns: 1fr; }
-      .gallery-caption { opacity: 1; }
     }
   </style>
 </head>
@@ -210,7 +191,7 @@
     </nav>
 
     <div class="category-filter" id="categoryFilter">
-      <button class="filter-pill active" data-cat="all">All (7)</button>
+      <button class="filter-pill active" data-cat="all">All (6)</button>
       <button class="filter-pill" data-cat="digital">Web & App</button>
       <button class="filter-pill" data-cat="brand">Brand & Print</button>
     </div>
@@ -224,34 +205,28 @@
     </section>
 
     <section class="gallery-grid" aria-label="Featured Work">
-      <a class="gallery-tile" href="./work.html?project=garden">
-        <img src="./images/garden-01.webp" alt="Garden" />
-        <span class="gallery-caption">Garden</span>
+      <a class="gallery-tile" href="./work.html?project=frutiza" aria-label="Frutiza">
+        <img src="./images/frutiza-main.webp" alt="Frutiza" />
       </a>
 
-      <a class="gallery-tile" href="./work.html?project=strght">
-        <img src="./images/strght-01.webp" alt="Strght" />
-        <span class="gallery-caption">Strght</span>
+      <a class="gallery-tile" href="./work.html?project=garden" aria-label="Garden">
+        <img src="./images/garden-main.webp" alt="Garden" />
       </a>
 
-      <a class="gallery-tile" href="./work.html?project=rayzist">
-        <img src="./images/rayzist-01.webp" alt="Rayzist" />
-        <span class="gallery-caption">Rayzist</span>
+      <a class="gallery-tile" href="./work.html?project=strght" aria-label="Strght">
+        <img src="./images/strght-main.webp" alt="Strght" />
       </a>
 
-      <a class="gallery-tile" href="./work.html?project=honorlife">
-        <img src="./images/honorlife-01.webp" alt="Honor Life Memorial" />
-        <span class="gallery-caption">Honor Life Memorial</span>
+      <a class="gallery-tile" href="./work.html?project=rayzist" aria-label="Rayzist">
+        <img src="./images/rayzist-main.webp" alt="Rayzist" />
       </a>
 
-      <a class="gallery-tile" href="./work.html?project=mexican">
-        <img src="./images/mexican-01.webp" alt="Eriberto's Mexican Food" />
-        <span class="gallery-caption">Eriberto's Mexican Food</span>
+      <a class="gallery-tile" href="./work.html?project=honorlife" aria-label="Honor Life Memorial">
+        <img src="./images/honorlife-main.webp" alt="Honor Life Memorial" />
       </a>
 
-      <a class="gallery-tile" href="./work.html?project=textile">
-        <img src="./images/textile-01.webp" alt="Textile" />
-        <span class="gallery-caption">Textile</span>
+      <a class="gallery-tile" href="./work.html?project=eribertos" aria-label="Eribertos">
+        <img src="./images/eribertos-main.webp" alt="Eribertos" />
       </a>
     </section>
   </main>
