@@ -182,12 +182,12 @@
 <body>
 
   <header class="top-header">
-    <a href="./index.html" class="logo-signature">Caroline Chang</a>
+    <a href="/index.html" class="logo-signature">Caroline Chang</a>
 
     <nav class="desktop-menu">
-      <a href="./work.html">Work</a>
-      <a href="./about.html">About</a>
-      <a href="./contact.html">Contact</a>
+      <a href="/work.html">Work</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
     </nav>
 
     <div class="category-filter" id="categoryFilter">
@@ -205,28 +205,28 @@
     </section>
 
     <section class="gallery-grid" aria-label="Featured Work">
-      <a class="gallery-tile" href="./work.html?project=frutiza" aria-label="Frutiza">
-        <img src="./images/frutiza-main.webp" alt="Frutiza" />
+      <a class="gallery-tile" href="/work.html?project=frutiza" aria-label="Frutiza">
+        <img src="/images/frutiza-main.webp" alt="Frutiza" />
       </a>
 
-      <a class="gallery-tile" href="./work.html?project=garden" aria-label="Garden">
-        <img src="./images/garden-main.webp" alt="Garden" />
+      <a class="gallery-tile" href="/work.html?project=garden" aria-label="Garden">
+        <img src="/images/garden-main.webp" alt="Garden" />
       </a>
 
-      <a class="gallery-tile" href="./work.html?project=strght" aria-label="Strght">
-        <img src="./images/strght-main.webp" alt="Strght" />
+      <a class="gallery-tile" href="/work.html?project=strght" aria-label="Strght">
+        <img src="/images/strght-main.webp" alt="Strght" />
       </a>
 
-      <a class="gallery-tile" href="./work.html?project=rayzist" aria-label="Rayzist">
-        <img src="./images/rayzist-main.webp" alt="Rayzist" />
+      <a class="gallery-tile" href="/work.html?project=rayzist" aria-label="Rayzist">
+        <img src="/images/rayzist-main.webp" alt="Rayzist" />
       </a>
 
-      <a class="gallery-tile" href="./work.html?project=honorlife" aria-label="Honor Life Memorial">
-        <img src="./images/honorlife-main.webp" alt="Honor Life Memorial" />
+      <a class="gallery-tile" href="/work.html?project=honorlife" aria-label="Honor Life Memorial">
+        <img src="/images/honorlife-main.webp" alt="Honor Life Memorial" />
       </a>
 
-      <a class="gallery-tile" href="./work.html?project=eribertos" aria-label="Eribertos">
-        <img src="./images/eribertos-main.webp" alt="Eribertos" />
+      <a class="gallery-tile" href="/work.html?project=eribertos" aria-label="Eribertos">
+        <img src="/images/eribertos-main.webp" alt="Eribertos" />
       </a>
     </section>
   </main>
@@ -236,8 +236,20 @@
       pill.addEventListener('click', () => {
         const cat = pill.dataset.cat;
         window.location.href = cat === 'all'
-          ? './work.html'
-          : `./work.html?cat=${encodeURIComponent(cat)}`;
+          ? '/work.html'
+          : `/work.html?cat=${encodeURIComponent(cat)}`;
+      });
+    });
+
+    // 루트(/images/...) 로드 실패 시 상대 경로(./images/...)로 1회 폴백
+    document.querySelectorAll('.gallery-tile img').forEach(img => {
+      img.addEventListener('error', () => {
+        if (img.dataset.fallbackApplied) return;
+        img.dataset.fallbackApplied = '1';
+        const src = img.getAttribute('src') || '';
+        if (src.startsWith('/images/')) {
+          img.src = '.' + src;
+        }
       });
     });
   </script>
