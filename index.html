@@ -180,8 +180,40 @@
       overflow: hidden;
     }
 
+    /* 히어로 타일: 내부 스크롤 가능 */
     .bento-tile.hero {
       grid-column: span 3;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+    }
+
+    .bento-tile.hero::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .bento-tile.hero::-webkit-scrollbar-thumb {
+      background-color: rgba(0, 0, 0, 0.2);
+      border-radius: 3px;
+    }
+
+    .bento-tile.hero img {
+      width: 100%;
+      height: auto;
+      min-height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: none;
+    }
+
+    .bento-tile.hero:hover img {
+      transform: none;
+    }
+
+    /* 하단 3개 타일: 클릭 가능 표시 */
+    .bento-tile:not(.hero) {
+      cursor: zoom-in;
     }
 
     .bento-tile img {
@@ -193,8 +225,8 @@
       transition: transform 0.4s ease;
     }
 
-    .bento-tile:hover img {
-      transform: scale(1.03);
+    .bento-tile:not(.hero):hover img {
+      transform: scale(1.04);
     }
 
     /* 오른쪽 35%: 회사 정보 */
@@ -341,6 +373,36 @@
 
     .arrow-btn:hover { opacity: 1; transform: translateY(-1px); }
 
+    /* 하단 3개 타일 확대 라이트박스 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      cursor: zoom-out;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 90vh;
+      object-fit: contain;
+      display: block;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      cursor: zoom-out;
+    }
+
     /* 반응형 (모바일/태블릿) */
     @media (max-width: 960px) {
       html, body { height: auto; overflow-y: auto; }
@@ -395,20 +457,20 @@
   <main class="split-slider" id="slider">
 
     <!-- 1. Garden -->
-    <section class="split-slide active" data-category="brand" data-thumb="https://placehold.co/80x80/D7E2D5/33373B?text=G" data-title="Garden">
+    <section class="split-slide active" data-category="brand" data-thumb="https://placehold.co/160x160/D7E2D5/D7E2D5" data-title="Garden">
       <div class="slide-left">
         <div class="bento-grid">
           <div class="bento-tile hero">
-            <img src="https://placehold.co/1200x600/DCE5DA/5B6B59?text=Garden+Hero" alt="Garden Hero" />
+            <img src="https://placehold.co/1872x1800/DCE5DA/DCE5DA" alt="Garden Hero" />
           </div>
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/E6ECE5/5B6B59?text=Garden+01" alt="Garden Visual 1" />
+            <img src="https://placehold.co/960x1080/E6ECE5/E6ECE5" alt="Garden Visual 1" />
           </div>
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/CFD9CD/5B6B59?text=Garden+02" alt="Garden Visual 2" />
+            <img src="https://placehold.co/960x1080/CFD9CD/CFD9CD" alt="Garden Visual 2" />
           </div>
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/E1E7E0/5B6B59?text=Garden+03" alt="Garden Visual 3" />
+            <img src="https://placehold.co/960x1080/E1E7E0/E1E7E0" alt="Garden Visual 3" />
           </div>
         </div>
       </div>
@@ -430,16 +492,16 @@
       <div class="slide-left">
         <div class="bento-grid">
           <div class="bento-tile hero">
-            <img src="https://placehold.co/1200x600/E9EBEE/4B5563?text=Strght+Hero" alt="Strght Website" />
+            <img src="https://placehold.co/1872x1800/E9EBEE/E9EBEE" alt="Strght Website" />
           </div>
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/E4E6E9/4B5563?text=Deck+Graphics" alt="Deck Graphics" />
+            <img src="https://placehold.co/960x1080/E4E6E9/E4E6E9" alt="Deck Graphics" />
           </div>
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/ECEEF0/4B5563?text=Product+Photo" alt="Product Photo" />
+            <img src="https://placehold.co/960x1080/ECEEF0/ECEEF0" alt="Product Photo" />
           </div>
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/DFE2E6/4B5563?text=Print+Assets" alt="Print Assets" />
+            <img src="https://placehold.co/960x1080/DFE2E6/DFE2E6" alt="Print Assets" />
           </div>
         </div>
       </div>
@@ -457,20 +519,20 @@
     </section>
 
     <!-- 3. Rayzist -->
-    <section class="split-slide" data-category="digital" data-thumb="https://placehold.co/80x80/D9DFE6/33373B?text=R" data-title="Rayzist">
+    <section class="split-slide" data-category="digital" data-thumb="https://placehold.co/160x160/D9DFE6/D9DFE6" data-title="Rayzist">
       <div class="slide-left">
         <div class="bento-grid">
           <div class="bento-tile hero">
-            <img src="https://placehold.co/1200x600/D9DFE6/374151?text=Rayzist+Hero" alt="Rayzist Hero" />
+            <img src="https://placehold.co/1872x1800/D9DFE6/D9DFE6" alt="Rayzist Hero" />
           </div>
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/E5E9EE/374151?text=Rayzist+01" alt="Rayzist Visual 1" />
+            <img src="https://placehold.co/960x1080/E5E9EE/E5E9EE" alt="Rayzist Visual 1" />
           </div>
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/CED6DF/374151?text=Rayzist+02" alt="Rayzist Visual 2" />
+            <img src="https://placehold.co/960x1080/CED6DF/CED6DF" alt="Rayzist Visual 2" />
           </div>
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/DFE4EA/374151?text=Rayzist+03" alt="Rayzist Visual 3" />
+            <img src="https://placehold.co/960x1080/DFE4EA/DFE4EA" alt="Rayzist Visual 3" />
           </div>
         </div>
       </div>
@@ -492,16 +554,16 @@
       <div class="slide-left">
         <div class="bento-grid">
           <div class="bento-tile hero">
-            <img src="https://placehold.co/1200x600/E4E6E9/33373B?text=Honor+Life+Memorial" alt="Web and App" />
+            <img src="https://placehold.co/1872x1800/E4E6E9/E4E6E9" alt="Web and App" />
           </div>
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/ECEEF0/33373B?text=Character" alt="Character" />
+            <img src="https://placehold.co/960x1080/ECEEF0/ECEEF0" alt="Character" />
           </div>
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/DFE2E6/33373B?text=Pamphlet" alt="Pamphlet" />
+            <img src="https://placehold.co/960x1080/DFE2E6/DFE2E6" alt="Pamphlet" />
           </div>
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/E9EBEE/33373B?text=Photo+%26+Vector" alt="Photo and Vector" />
+            <img src="https://placehold.co/960x1080/E9EBEE/E9EBEE" alt="Photo and Vector" />
           </div>
         </div>
       </div>
@@ -519,20 +581,20 @@
     </section>
 
     <!-- 5. Eriberto's Mexican Food -->
-    <section class="split-slide" data-category="brand" data-thumb="https://placehold.co/80x80/ECDCD3/33373B?text=E" data-title="Eriberto's Mexican Food">
+    <section class="split-slide" data-category="brand" data-thumb="https://placehold.co/160x160/ECDCD3/ECDCD3" data-title="Eriberto's Mexican Food">
       <div class="slide-left">
         <div class="bento-grid">
           <div class="bento-tile hero">
-            <img src="https://placehold.co/1200x600/EFE0D8/6B4F43?text=Eriberto's+Mexican+Food" alt="Eriberto's Hero" />
+            <img src="https://placehold.co/1872x1800/EFE0D8/EFE0D8" alt="Eriberto's Hero" />
           </div>
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/F5EAE4/6B4F43?text=Menu+Design" alt="Menu Design" />
+            <img src="https://placehold.co/960x1080/F5EAE4/F5EAE4" alt="Menu Design" />
           </div>
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/E4CFC4/6B4F43?text=Food+Photography" alt="Food Photography" />
+            <img src="https://placehold.co/960x1080/E4CFC4/E4CFC4" alt="Food Photography" />
           </div>
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/EBDBD2/6B4F43?text=Packaging" alt="Packaging" />
+            <img src="https://placehold.co/960x1080/EBDBD2/EBDBD2" alt="Packaging" />
           </div>
         </div>
       </div>
@@ -550,20 +612,20 @@
     </section>
 
     <!-- 6. Textile -->
-    <section class="split-slide" data-category="brand" data-thumb="https://placehold.co/80x80/E3DDD6/33373B?text=T" data-title="Textile">
+    <section class="split-slide" data-category="brand" data-thumb="https://placehold.co/160x160/E3DDD6/E3DDD6" data-title="Textile">
       <div class="slide-left">
         <div class="bento-grid">
           <div class="bento-tile hero">
-            <img src="https://placehold.co/1200x600/E6E0D8/5C5349?text=Textile+Hero" alt="Textile Hero" />
+            <img src="https://placehold.co/1872x1800/E6E0D8/E6E0D8" alt="Textile Hero" />
           </div>
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/EFEAE4/5C5349?text=Pattern+01" alt="Textile Pattern 1" />
+            <img src="https://placehold.co/960x1080/EFEAE4/EFEAE4" alt="Textile Pattern 1" />
           </div>
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/DBD3C9/5C5349?text=Pattern+02" alt="Textile Pattern 2" />
+            <img src="https://placehold.co/960x1080/DBD3C9/DBD3C9" alt="Textile Pattern 2" />
           </div>
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/E5DFD7/5C5349?text=Swatches" alt="Textile Swatches" />
+            <img src="https://placehold.co/960x1080/E5DFD7/E5DFD7" alt="Textile Swatches" />
           </div>
         </div>
       </div>
@@ -581,20 +643,20 @@
     </section>
 
     <!-- 7. moodboard -->
-    <section class="split-slide" data-category="digital" data-thumb="https://placehold.co/80x80/DFE2E5/33373B?text=M" data-title="moodboard">
+    <section class="split-slide" data-category="digital" data-thumb="https://placehold.co/160x160/DFE2E5/DFE2E5" data-title="moodboard">
       <div class="slide-left">
         <div class="bento-grid">
           <div class="bento-tile hero">
-            <img src="https://placehold.co/1200x600/DFE2E5/4A5158?text=moodboard+Hero" alt="Moodboard Hero" />
+            <img src="https://placehold.co/1872x1800/DFE2E5/DFE2E5" alt="Moodboard Hero" />
           </div>
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/EBEDF0/4A5158?text=Color+Study" alt="Color Study" />
+            <img src="https://placehold.co/960x1080/EBEDF0/EBEDF0" alt="Color Study" />
           </div>
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/D4D8DC/4A5158?text=Typography" alt="Typography" />
+            <img src="https://placehold.co/960x1080/D4D8DC/D4D8DC" alt="Typography" />
           </div>
           <div class="bento-tile">
-            <img src="https://placehold.co/500x400/E2E5E8/4A5158?text=References" alt="References" />
+            <img src="https://placehold.co/960x1080/E2E5E8/E2E5E8" alt="References" />
           </div>
         </div>
       </div>
@@ -624,12 +686,19 @@
     </button>
   </div>
 
+  <!-- 라이트박스 모달 -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
   <script>
     const allSlides = Array.from(document.querySelectorAll('.split-slide'));
     const buttonsContainer = document.getElementById('navButtonsContainer');
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
     const filterPills = document.querySelectorAll('.filter-pill');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
 
     let filteredSlides = [...allSlides];
     let currentIndex = 0;
@@ -658,6 +727,8 @@
       allSlides.forEach(slide => slide.classList.remove('active'));
       if (filteredSlides[index]) {
         filteredSlides[index].classList.add('active');
+        const heroTile = filteredSlides[index].querySelector('.bento-tile.hero');
+        if (heroTile) heroTile.scrollTop = 0;
       }
 
       document.querySelectorAll('.thumb-nav-btn').forEach((btn, i) => {
@@ -689,6 +760,31 @@
     prevBtn.addEventListener('click', () => {
       currentIndex = (currentIndex - 1 + filteredSlides.length) % filteredSlides.length;
       updateSlide(currentIndex);
+    });
+
+    // 하단 3개 타일 클릭 시 라이트박스 열기
+    document.querySelectorAll('.bento-tile:not(.hero) img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    // 큰 이미지 또는 배경 클릭 시 닫기
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImg.src = '';
+    }
+
+    lightbox.addEventListener('click', closeLightbox);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+        closeLightbox();
+      }
     });
 
     renderNavButtons();
